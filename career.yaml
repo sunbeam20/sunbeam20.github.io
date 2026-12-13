@@ -1,0 +1,143 @@
+# ─────────────────────────────────────────────────────────────
+#  career.yaml — the ONE file you keep updated.
+#  The portfolio site and the GitHub profile README are generated
+#  from it. Your CV, LinkedIn drafts and Facebook posts will be too.
+#
+#  Rules:
+#   • public: false  → kept here for your records, never published.
+#   • Employer work: describe what you built, never client names,
+#     internal data, screenshots or code.
+#   • Lines marked TODO need your input.
+# ─────────────────────────────────────────────────────────────
+
+profile:
+  name: Rasul Yea Bari Sunbeam
+  short_name: Sunbeam
+  title: Full-Stack Developer
+  tagline: I build ERP, inventory and ecommerce systems that businesses run on every day.
+  summary: >
+    Full-stack developer working across React, Next.js, Node.js, Laravel and Oracle.
+    I build business software end to end: ERP modules and reporting, inventory and
+    point-of-sale systems, online stores, and browser tools. Before that I automated
+    workflows with Python, Selenium and Google Apps Script.
+  location: Bangladesh
+  available_for_freelance: true
+  email: ""            # TODO: a PERSONAL email for client enquiries (not your work email)
+  links:
+    github: https://github.com/sunbeam20
+    linkedin: https://www.linkedin.com/in/sunbeam20/
+    facebook: ""       # TODO: your Facebook Page URL once it exists
+  site_url: https://sunbeam20.github.io
+
+services:
+  - title: Business web apps & ERP modules
+    text: Order, inventory, production and reporting modules built around how your team actually works.
+  - title: Inventory & point of sale
+    text: Stock tracking, barcode-friendly POS screens, purchase and sales flows, with clean dashboards.
+  - title: Ecommerce stores
+    text: Online stores with carts, orders, seller dashboards and payment-ready checkout.
+  - title: Automation
+    text: Scripts and integrations that remove repetitive manual work, from spreadsheets to browsers.
+
+skills:
+  Frontend: [TypeScript, JavaScript, React, Next.js, Vue 3, Tailwind CSS, Redux Toolkit]
+  Backend: [Node.js, Express, Laravel, PHP, Prisma, REST APIs, JWT auth]
+  Databases: [Oracle, PostgreSQL, MySQL, MongoDB]
+  Automation: [Python, Selenium, Google Apps Script, Zapier]
+  Other: [Java, C++, Git, Vercel]
+
+experience:
+  - role: Full-Stack Developer
+    company: Fakir Apparels Ltd.
+    start: 2026
+    end: present
+    highlights:
+      - Build web front ends and APIs for ERP modules, with Oracle-backed reporting.
+      # Add measurable wins here (keep them generic, no internal details).
+  - role: Front-End Developer (remote)
+    company: All Means PTE
+    start: 2024
+    end: 2026
+    highlights:
+      - Built the authentication, profile settings and user-card UI for Outwiths.com in React and Tailwind CSS, from Figma designs.
+  - role: Automation Developer
+    company: Young IT Solutions
+    start: 2023
+    end: 2024
+    highlights:
+      - Python and Selenium automation managing 1,000+ accounts with parallel browser sessions, cutting manual effort by about 90%.
+  - role: Web Developer (intern)
+    company: DYODD
+    start: 2023
+    end: 2023
+    highlights:
+      - HR automation suite with Google Apps Script and Zapier covering attendance, leave and hiring workflows.
+
+education:
+  - school: Multimedia University
+    degree: ""         # TODO: e.g. "B.Sc. (Hons) Computer Science" and years
+
+# featured: shown first, with a card on the site and in the README.
+# repo: GitHub repo name, used for live stats. demo: live URL if any.
+projects:
+  - name: StockOps
+    featured: true
+    public: true
+    summary: Inventory and point-of-sale system with an admin dashboard and a full-page POS.
+    detail: Next.js 15 front end with RTK Query and Tailwind, and an Express 5 + Prisma + PostgreSQL API.
+    stack: [Next.js, TypeScript, Express, Prisma, PostgreSQL, Tailwind CSS]
+    repo: fit.uzbea.frontend
+    extra_repos: [fit.uzbea.backend]
+    demo: https://fit-uzbea-frontend.vercel.app
+
+  - name: Tinker Tools
+    featured: true
+    public: true
+    summary: A hub of free, browser-only tools, led by a CV builder with ATS-friendly PDF, DOCX and PNG export.
+    detail: Also includes an ATS scanner, job tracker, portfolio page and banner maker. Nothing leaves the browser.
+    stack: [React, TypeScript, Vite]
+    repo: cv-builder
+    demo: ""           # TODO: live URL if deployed
+
+  - name: Multi-vendor Ecommerce
+    featured: true
+    public: true
+    summary: Multi-vendor online store with cart, orders, seller dashboard and a Dialogflow chatbot.
+    stack: [Laravel 10, PHP, MySQL, Blade, Dialogflow]
+    repo: Ecommerce-Laravel
+
+  - name: Subscription Tracker API
+    featured: true
+    public: true
+    summary: REST API for tracking subscriptions, with JWT auth and Arcjet rate limiting and bot protection.
+    stack: [Node.js, Express, MongoDB, JWT, Arcjet]
+    repo: subscription-tracker
+
+  - name: Bookstore (MERN)
+    public: true
+    summary: Full-stack bookstore CRUD app.
+    stack: [MongoDB, Express, React, Node.js, Tailwind CSS]
+    repo: BookStore-MERN-
+    demo: https://book-store-mern-coral.vercel.app
+
+  - name: Vue + Laravel Ecommerce
+    public: true
+    summary: Final-year project, an ecommerce web app with a Vue 3 front end and a Laravel REST API.
+    stack: [Vue 3, Laravel, PHP]
+    repo: vue
+
+  - name: ERP modules (employer work)
+    public: true
+    summary: Web front ends and APIs for apparel-manufacturing ERP modules, with Oracle-backed reporting.
+    stack: [Oracle, PHP, JavaScript]
+    # no repo: private employer code, described generically only
+
+  - name: MediScan demo
+    public: false      # TODO: set true if you want it shown (repo is private)
+    summary: Demo website for a diagnostic centre chain (fictional data).
+    stack: [TypeScript]
+
+  - name: B-Mart
+    public: false      # TODO: describe and set true if it can be shown
+    summary: ""
+    stack: [TypeScript]
