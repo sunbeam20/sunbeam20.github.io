@@ -11,6 +11,7 @@ export type Project = {
   repo?: string;
   extra_repos?: string[];
   demo?: string;
+  preview?: string;
   stats?: { stars: number; pushed: string } | null;
 };
 

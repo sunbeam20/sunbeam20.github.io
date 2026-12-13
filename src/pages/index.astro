@@ -1,5 +1,6 @@
 ---
 import { data } from '../lib/career';
+import Preview from '../components/Preview.astro';
 const { profile, services, skills, experience, education, projects, owner, avatar, repoCount, yearsShipping } = data;
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
@@ -90,41 +91,33 @@ const hues = [168, 200, 260, 330, 30, 120];
     </div>
 
     <section id="work" class="wrap">
-      <header class="sec-head reveal"><span>01</span><h2>Selected work</h2><p>Things I've built that you can open, click through and read the code of.</p></header>
+      <header class="sec-head reveal"><span>01</span><h2>Selected work</h2><p>Business software, stores and tools I've designed and built end to end.</p></header>
       <div class="featured">
         {featured.map((p, i) => (
           <article class="card reveal" style={`--h:${hues[i % hues.length]}`}>
-            <div class="card-top">
-              <div class="icon">{p.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2)}</div>
-              <div class="badges">
-                {p.demo && <span class="badge live"><i></i>Live</span>}
-                {p.stats && p.stats.stars > 0 && <span class="badge">★ {p.stats.stars}</span>}
-              </div>
+            <div class="shot">
+              {p.demo ? <a href={p.demo} aria-label={`Open ${p.name} live demo`}><Preview src={p.preview ?? 'mockup:erp'} label={p.name} hue={hues[i % hues.length]} url={p.demo} /></a>
+                      : <Preview src={p.preview ?? 'mockup:erp'} label={p.name} hue={hues[i % hues.length]} />}
+              {p.demo && <span class="badge live floating"><i></i>Live</span>}
             </div>
             <h3>{p.name}</h3>
             <p>{p.summary}</p>
             {p.detail && <p class="muted small">{p.detail}</p>}
             <ul class="tags">{p.stack?.map((s) => <li>{s}</li>)}</ul>
-            <div class="links">
-              {p.demo && <a href={p.demo}>Live demo ↗</a>}
-              {p.repo && <a href={`https://github.com/${owner}/${p.repo}`}>Source ↗</a>}
-              {p.stats && <span class="meta">Updated {p.stats.pushed}</span>}
-            </div>
+            {p.demo && <div class="links"><a href={p.demo}>Try the live demo ↗</a></div>}
           </article>
         ))}
       </div>
       {others.length > 0 && (
-        <ul class="list reveal">
-          {others.map((p) => (
-            <li>
-              <div><strong>{p.name}</strong><span>{p.summary}</span></div>
-              <div class="links">
-                {p.demo && <a href={p.demo}>Demo ↗</a>}
-                {p.repo ? <a href={`https://github.com/${owner}/${p.repo}`}>Source ↗</a> : <span class="meta">Private</span>}
-              </div>
-            </li>
+        <div class="more">
+          {others.map((p, i) => (
+            <article class="card mini reveal" style={`--h:${hues[(i + 3) % hues.length]}`}>
+              <Preview src={p.preview ?? 'mockup:erp'} label={p.name} hue={hues[(i + 3) % hues.length]} url={p.demo || undefined} />
+              <h3>{p.name}</h3>
+              <p class="muted small">{p.summary}</p>
+            </article>
           ))}
-        </ul>
+        </div>
       )}
     </section>
 
@@ -133,6 +126,7 @@ const hues = [168, 200, 260, 330, 30, 120];
       <div class="services">
         {services.map((s: any, i: number) => (
           <div class="service reveal" style={`--h:${hues[i % hues.length]}`}>
+            <Preview src={s.preview ?? 'mockup:erp'} label={s.title} hue={hues[i % hues.length]} url={`https://your-business.com`} />
             <b>{String(i + 1).padStart(2, '0')}</b><h3>{s.title}</h3><p>{s.text}</p>
           </div>
         ))}
@@ -301,7 +295,15 @@ const hues = [168, 200, 260, 330, 30, 120];
   .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; backdrop-filter: blur(10px); transition: transform .3s, border-color .3s, box-shadow .3s; }
   .card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, hsl(var(--h) 75% 55%), hsl(calc(var(--h) + 60) 75% 60%)); opacity: .9; }
   .card:hover { transform: translateY(-4px); border-color: hsl(var(--h) 60% 50% / .5); box-shadow: 0 24px 60px -30px hsl(var(--h) 70% 50% / .6); }
-  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .shot { position: relative; margin: -6px -6px 6px; }
+  .shot a { display: block; }
+  .badge.floating { position: absolute; top: 5px; right: 10px; padding: 2px 9px; background: var(--bg-2); box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  @media (max-width: 900px) { .more { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .more { grid-template-columns: 1fr; } }
+  .card.mini { padding: 16px; gap: 8px; }
+  .card.mini h3 { font-size: 1.05rem; margin-top: 8px; }
+  .card.mini::before { display: none; }
   .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; font: 700 1rem var(--display); color: #fff; background: linear-gradient(135deg, hsl(var(--h) 70% 45%), hsl(calc(var(--h) + 50) 70% 55%)); }
   .badges { display: flex; gap: 6px; }
   .badge { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
@@ -325,12 +327,14 @@ const hues = [168, 200, 260, 330, 30, 120];
   .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   @media (max-width: 1040px) { .services { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .services { grid-template-columns: 1fr; } }
-  .service { position: relative; padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); overflow: hidden; transition: transform .3s, border-color .3s; }
+  .service { position: relative; padding: 16px 16px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); overflow: hidden; transition: transform .3s, border-color .3s; }
   .service::after { content: ''; position: absolute; width: 160px; height: 160px; right: -60px; top: -60px; border-radius: 50%; background: hsl(var(--h) 70% 55% / .16); filter: blur(10px); transition: transform .4s; }
   .service:hover { transform: translateY(-4px); border-color: hsl(var(--h) 60% 50% / .45); }
   .service:hover::after { transform: scale(1.4); }
+  .service .pv { margin-bottom: 18px; }
   .service b { font: 500 .8rem 'JetBrains Mono', monospace; color: hsl(var(--h) 70% 50%); }
-  .service h3 { font-size: 1.15rem; margin: 12px 0 8px; }
+  .service h3 { font-size: 1.15rem; margin: 8px 0 8px; }
+  .service b, .service h3, .service p { padding: 0 8px; display: block; }
   .service p { color: var(--muted); font-size: .95rem; }
 
   /* experience */

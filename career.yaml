@@ -52,12 +52,16 @@ linkedin:
 
 services:
   - title: Business web apps & ERP modules
+    preview: mockup:erp
     text: Order, inventory, production and reporting modules built around how your team actually works.
   - title: Inventory & point of sale
+    preview: mockup:pos
     text: Stock tracking, barcode-friendly POS screens, purchase and sales flows, with clean dashboards.
   - title: Ecommerce stores
+    preview: mockup:store
     text: Online stores with carts, orders, seller dashboards and payment-ready checkout.
   - title: Automation
+    preview: mockup:automation
     text: Scripts and integrations that remove repetitive manual work, from spreadsheets to browsers.
 
 skills:
@@ -102,6 +106,7 @@ education:
 # repo: GitHub repo name, used for live stats. demo: live URL if any.
 projects:
   - name: StockOps
+    preview: mockup:pos           # drop a real screenshot in public/previews/ and put its path here
     featured: true
     public: true
     summary: Inventory and point-of-sale system with an admin dashboard and a full-page POS.
@@ -112,6 +117,7 @@ projects:
     demo: https://fit-uzbea-frontend.vercel.app
 
   - name: Tinker Tools
+    preview: /previews/tinker-tools.png
     featured: true
     public: true
     summary: A hub of free, browser-only tools, led by a CV builder with ATS-friendly PDF, DOCX and PNG export.
@@ -121,6 +127,7 @@ projects:
     demo: ""           # TODO: live URL if deployed
 
   - name: Multi-vendor Ecommerce
+    preview: mockup:store-chat
     featured: true
     public: true
     summary: Multi-vendor online store with cart, orders, seller dashboard and a Dialogflow chatbot.
@@ -128,6 +135,7 @@ projects:
     repo: Ecommerce-Laravel
 
   - name: Subscription Tracker API
+    preview: mockup:api
     featured: true
     public: true
     summary: REST API for tracking subscriptions, with JWT auth and Arcjet rate limiting and bot protection.
@@ -135,19 +143,22 @@ projects:
     repo: subscription-tracker
 
   - name: Bookstore (MERN)
+    preview: mockup:books
     public: true
     summary: Full-stack bookstore CRUD app.
     stack: [MongoDB, Express, React, Node.js, Tailwind CSS]
     repo: BookStore-MERN-
-    demo: https://book-store-mern-coral.vercel.app
+    demo: ""           # was https://book-store-mern-coral.vercel.app: Vercel says DEPLOYMENT_NOT_FOUND
 
   - name: Vue + Laravel Ecommerce
+    preview: mockup:store
     public: true
     summary: Final-year project, an ecommerce web app with a Vue 3 front end and a Laravel REST API.
     stack: [Vue 3, Laravel, PHP]
     repo: vue
 
   - name: ERP modules (employer work)
+    preview: mockup:erp
     public: true
     summary: Web front ends and APIs for apparel-manufacturing ERP modules, with Oracle-backed reporting.
     stack: [Oracle, PHP, JavaScript]
