@@ -119,7 +119,7 @@ REST API for tracking subscriptions, with JWT auth and Arcjet rate limiting and 
 Full-stack bookstore CRUD app.
 ```
 **Skills:** MongoDB, Express, React, Node.js, Tailwind CSS  
-**Link:** https://book-store-mern-coral.vercel.app
+**Link:** https://github.com/sunbeam20/BookStore-MERN-
 
 ### Vue + Laravel Ecommerce
 
