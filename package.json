@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "linkedin": "node scripts/linkedin-profile.mjs"
   },
   "dependencies": {
     "astro": "^5.18.2",
