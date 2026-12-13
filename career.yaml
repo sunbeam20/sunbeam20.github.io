@@ -22,6 +22,7 @@ profile:
     workflows with Python, Selenium and Google Apps Script.
   location: Bangladesh
   available_for_freelance: true
+  demos_on_request: "15+"   # shown on the portfolio: more live demos available on request
   email: ""            # TODO: a PERSONAL email for client enquiries (not your work email)
   links:
     github: https://github.com/sunbeam20
@@ -117,7 +118,7 @@ projects:
     demo: https://fit-uzbea-frontend.vercel.app
 
   - name: Tinker Tools
-    preview: /previews/tinker-tools.png
+    preview: mockup:tools
     featured: true
     public: true
     summary: A hub of free, browser-only tools, led by a CV builder with ATS-friendly PDF, DOCX and PNG export.
@@ -136,8 +137,8 @@ projects:
 
   - name: Subscription Tracker API
     preview: mockup:api
-    featured: true
-    public: true
+    featured: false
+    public: false      # hidden from the portfolio, README and LinkedIn text
     summary: REST API for tracking subscriptions, with JWT auth and Arcjet rate limiting and bot protection.
     stack: [Node.js, Express, MongoDB, JWT, Arcjet]
     repo: subscription-tracker
@@ -151,7 +152,7 @@ projects:
     demo: ""           # was https://book-store-mern-coral.vercel.app: Vercel says DEPLOYMENT_NOT_FOUND
 
   - name: Vue + Laravel Ecommerce
-    preview: mockup:store
+    preview: mockup:store-vue
     public: true
     summary: Final-year project, an ecommerce web app with a Vue 3 front end and a Laravel REST API.
     stack: [Vue 3, Laravel, PHP]

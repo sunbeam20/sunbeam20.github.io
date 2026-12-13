@@ -8,12 +8,12 @@ const contactHref = profile.email ? `mailto:${profile.email}` : profile.links.li
 const year = new Date().getFullYear();
 const firstName = profile.short_name;
 const allSkills = [...new Set(Object.values(skills).flat())] as string[];
-const liveCount = projects.filter((p) => p.demo).length;
+const demos = profile.demos_on_request;
 const stats = [
   { n: `${yearsShipping}+`, l: 'years shipping software' },
   ...(repoCount ? [{ n: `${repoCount}`, l: 'public repositories' }] : []),
   { n: `${projects.length}`, l: 'projects showcased' },
-  { n: `${liveCount}`, l: 'live demos to try' },
+  ...(demos ? [{ n: `${demos}`, l: 'live demos on request' }] : []),
 ];
 const hues = [168, 200, 260, 330, 30, 120];
 ---
@@ -91,7 +91,7 @@ const hues = [168, 200, 260, 330, 30, 120];
     </div>
 
     <section id="work" class="wrap">
-      <header class="sec-head reveal"><span>01</span><h2>Selected work</h2><p>Business software, stores and tools I've designed and built end to end.</p></header>
+      <header class="sec-head reveal"><span>01</span><h2>Selected work</h2><p>A few highlights: business software, stores and tools I've designed and built end to end.</p></header>
       <div class="featured">
         {featured.map((p, i) => (
           <article class="card reveal" style={`--h:${hues[i % hues.length]}`}>
@@ -117,6 +117,12 @@ const hues = [168, 200, 260, 330, 30, 120];
               <p class="muted small">{p.summary}</p>
             </article>
           ))}
+        </div>
+      )}
+      {demos && (
+        <div class="demo-note reveal">
+          <div><b>{demos} more live demos, on request</b><p>These are a few highlights. I can walk you through {demos} more working projects, from ERP modules to stores and internal tools, on a call or with a private demo link.</p></div>
+          <a class="btn" href={contactHref}>Request a demo →</a>
         </div>
       )}
     </section>
@@ -290,8 +296,14 @@ const hues = [168, 200, 260, 330, 30, 120];
   .sec-head p { color: var(--muted); margin-top: 10px; max-width: 560px; }
 
   /* project cards */
-  .featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  @media (max-width: 760px) { .featured { grid-template-columns: 1fr; } }
+  .featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 1000px) { .featured { grid-template-columns: 1fr 1fr; } .featured .card:nth-child(3):last-child { grid-column: span 2; } .featured .card:nth-child(3):last-child .shot { max-width: 560px; } }
+  @media (max-width: 640px) { .featured { grid-template-columns: 1fr; } .featured .card:nth-child(3):last-child { grid-column: auto; } }
+  .demo-note { margin-top: 24px; display: flex; gap: 24px; align-items: center; justify-content: space-between; padding: 26px 30px; border-radius: var(--radius); border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+  .demo-note b { font: 600 1.2rem var(--display); }
+  .demo-note .btn { white-space: nowrap; flex: none; }
+  .demo-note p { color: var(--muted); margin-top: 4px; max-width: 640px; }
+  @media (max-width: 700px) { .demo-note { flex-direction: column; align-items: flex-start; } }
   .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; backdrop-filter: blur(10px); transition: transform .3s, border-color .3s, box-shadow .3s; }
   .card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, hsl(var(--h) 75% 55%), hsl(calc(var(--h) + 60) 75% 60%)); opacity: .9; }
   .card:hover { transform: translateY(-4px); border-color: hsl(var(--h) 60% 50% / .5); box-shadow: 0 24px 60px -30px hsl(var(--h) 70% 50% / .6); }
@@ -299,16 +311,16 @@ const hues = [168, 200, 260, 330, 30, 120];
   .shot a { display: block; }
   .badge.floating { position: absolute; top: 5px; right: 10px; padding: 2px 9px; background: var(--bg-2); box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
   .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-  @media (max-width: 900px) { .more { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .more { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .more { grid-template-columns: 1fr 1fr; } .more .card:nth-child(3):last-child { grid-column: span 2; } .more .card:nth-child(3):last-child .pv { max-width: 50%; } }
+  @media (max-width: 560px) { .more { grid-template-columns: 1fr; } .more .card:nth-child(3):last-child { grid-column: auto; } .more .card:nth-child(3):last-child .pv { max-width: none; } }
   .card.mini { padding: 16px; gap: 8px; }
-  .card.mini h3 { font-size: 1.05rem; margin-top: 8px; }
+  .card.mini > h3 { font-size: 1.05rem; margin-top: 8px; }
   .card.mini::before { display: none; }
   .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; font: 700 1rem var(--display); color: #fff; background: linear-gradient(135deg, hsl(var(--h) 70% 45%), hsl(calc(var(--h) + 50) 70% 55%)); }
   .badges { display: flex; gap: 6px; }
   .badge { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
   .badge.live i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-  .card h3 { font-size: 1.35rem; margin-top: 6px; }
+  .card > h3 { font-size: 1.35rem; margin-top: 6px; }
   .card .links { margin-top: auto; padding-top: 10px; }
   .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
   .tags li { font-size: .78rem; font-weight: 500; padding: 4px 10px; border-radius: 8px; background: var(--chip); border: 1px solid var(--line); }
@@ -332,10 +344,10 @@ const hues = [168, 200, 260, 330, 30, 120];
   .service:hover { transform: translateY(-4px); border-color: hsl(var(--h) 60% 50% / .45); }
   .service:hover::after { transform: scale(1.4); }
   .service .pv { margin-bottom: 18px; }
-  .service b { font: 500 .8rem 'JetBrains Mono', monospace; color: hsl(var(--h) 70% 50%); }
-  .service h3 { font-size: 1.15rem; margin: 8px 0 8px; }
-  .service b, .service h3, .service p { padding: 0 8px; display: block; }
-  .service p { color: var(--muted); font-size: .95rem; }
+  .service > b { font: 500 .8rem 'JetBrains Mono', monospace; color: hsl(var(--h) 70% 50%); }
+  .service > h3 { font-size: 1.15rem; margin: 8px 0 8px; }
+  .service > b, .service > h3, .service > p { padding: 0 8px; display: block; }
+  .service > p { color: var(--muted); font-size: .95rem; }
 
   /* experience */
   .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; }

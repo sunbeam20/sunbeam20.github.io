@@ -1,160 +1,278 @@
 ---
-// A browser-window frame showing either a real screenshot (an image path)
-// or an illustrated mockup drawn in HTML/CSS (mockup:<kind>).
-// Kinds: pos, store, api, books, erp, automation, tools
+// Browser-window preview. `src` is an image path, or `mockup:<kind>` for an
+// illustrated app screen drawn in HTML/CSS with realistic sample content.
+// Kinds: pos, tools, store, store-chat, store-vue, books, erp, automation, api
+// The screen is designed at 72em × 45em and scales with the card (1em = 1/72 of its width).
 interface Props { src: string; label: string; hue?: number; url?: string }
 const { src, label, hue = 200, url = '' } = Astro.props;
 const isImage = !src.startsWith('mockup:');
 const kind = isImage ? '' : src.slice(7);
 const slug = label.replace(/\(.*?\)/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const host = url ? new URL(url).host : `${slug}.app`;
-const bars = [38, 62, 48, 80, 56, 92, 70];
+
+const posItems = [
+  ['🥤', 'Mango Juice 1L', '120', 24], ['🍪', 'Butter Cookies', '85', 40], ['🧴', 'Hand Wash 250ml', '145', 12], ['🍫', 'Dark Chocolate', '210', 8],
+  ['☕', 'Instant Coffee', '390', 15], ['🧻', 'Tissue Box', '95', 31], ['🍚', 'Basmati Rice 5kg', '980', 6], ['🥛', 'UHT Milk 1L', '110', 52],
+];
+const cart = [['2', 'Mango Juice 1L', '240'], ['1', 'Basmati Rice 5kg', '980'], ['3', 'Butter Cookies', '255'], ['1', 'Hand Wash 250ml', '145']];
+const market = [['🎧', 'Wireless Headphones', '2,450', 'TechZone', '4.8'], ['⌚', 'Smart Watch S2', '3,990', 'GadgetHub', '4.6'], ['👟', 'Running Shoes', '2,150', 'StepUp', '4.7'], ['🎒', 'Laptop Backpack', '1,250', 'CarryCo', '4.5']];
+const fashion = [['🧥', 'Wool Overcoat', '4,800', 'hsl(25 45% 85%)'], ['👗', 'Linen Dress', '2,300', 'hsl(340 55% 90%)'], ['👕', 'Cotton Polo', '950', 'hsl(205 55% 88%)']];
+const books = [['Pride and Prejudice', 'Jane Austen', '1813'], ['Moby-Dick', 'Herman Melville', '1851'], ['Great Expectations', 'Charles Dickens', '1861'], ['The Time Machine', 'H. G. Wells', '1895'], ['Dracula', 'Bram Stoker', '1897'], ['The Jungle Book', 'Rudyard Kipling', '1894'], ['Treasure Island', 'R. L. Stevenson', '1883'], ['Little Women', 'Louisa May Alcott', '1868']];
+const orders = [['PO-4471', 'Knit polo', '2,400', 'Sewing', 'ok'], ['PO-4468', 'Denim jacket', '1,150', 'Finishing', 'ok'], ['PO-4462', 'Kids hoodie', '3,600', 'Cutting', 'warn']];
+const lines = [72, 88, 64, 93, 81, 76, 90];
+const toolCats = [['Career & job search', 9], ['Design & branding', 10], ['Health & life', 6], ['Productivity', 10], ['Finance', 2], ['Utilities & privacy', 2]];
 ---
 <figure class="pv" style={`--h:${hue}`} aria-label={`Preview of ${label}`}>
-  <div class="pv-chrome"><i></i><i></i><i></i><span>{host}</span></div>
-  <div class={`pv-body ${kind}`}>
+  <div class="pv-chrome"><i></i><i></i><i></i><span>🔒 {host}</span></div>
+  <div class="pv-body">
     {isImage && <img src={src} alt={`Screenshot of ${label}`} loading="lazy" decoding="async" />}
+    {!isImage && (
+      <div class={`ui ${kind}`} aria-hidden="true">
 
-    {kind === 'pos' && (
-      <div class="m-pos">
-        <div class="m-grid">{Array.from({ length: 9 }, (_, i) => <div class="m-tile"><b style={`--t:${(i * 37) % 360}`}></b><s></s><s class="short"></s></div>)}</div>
-        <div class="m-cart">
-          <p class="m-title">Current sale</p>
-          {[1, 2, 3, 4].map(() => <div class="m-line"><s></s><s class="short"></s></div>)}
-          <div class="m-total"><s></s><b></b></div>
-          <div class="m-pay">Charge</div>
-        </div>
-      </div>
-    )}
+        {kind === 'pos' && (
+          <div class="pos">
+            <header class="top"><span class="lg" style="background:#2563eb">SO</span><b>StockOps</b><div class="search">🔍 Search products or scan barcode…</div><span class="avatar">RS</span></header>
+            <div class="pos-main">
+              <div>
+                <div class="pills"><span class="on">All</span><span>Beverages</span><span>Snacks</span><span>Household</span><span>Grocery</span></div>
+                <div class="pgrid">{posItems.map(([e, n, p, q]) => <div class="pcard"><div class="pimg">{e}</div><p class="pn">{n}</p><p class="pp">৳{p}</p><p class={`stock ${Number(q) < 10 ? 'low' : ''}`}>{q} in stock</p></div>)}</div>
+              </div>
+              <aside class="cart">
+                <p class="ct">Current sale <em>#1042</em></p>
+                {cart.map(([q, n, p]) => <div class="cl"><span class="q">{q}×</span><span class="n">{n}</span><span>৳{p}</span></div>)}
+                <div class="sum"><div><span>Subtotal</span><span>৳1,620</span></div><div><span>VAT 5%</span><span>৳81</span></div><div class="tot"><span>Total</span><span>৳1,701</span></div></div>
+                <div class="pay"><span>💵 Cash</span><span class="sel">💳 Card</span></div>
+                <div class="charge" style="background:#2563eb">Charge ৳1,701</div>
+              </aside>
+            </div>
+          </div>
+        )}
 
-    {(kind === 'store' || kind === 'store-chat') && (
-      <div class="m-store">
-        <div class="m-nav"><b></b><div class="m-search"></div><span class="m-cartbadge">3</span></div>
-        <div class="m-hero"><div><s class="big"></s><s></s><span class="m-btn"></span></div></div>
-        <div class="m-products">{[0, 1, 2, 3].map((i) => <div class="m-prod"><b style={`--t:${hue + i * 40}`}></b><s></s><s class="short"></s></div>)}</div>
-        {kind === 'store-chat' && <div class="m-chat">💬</div>}
-      </div>
-    )}
+        {kind === 'tools' && (
+          <div class="tools">
+            <aside class="side"><div class="brand"><span class="lg" style="background:#4f46e5">⌂</span><b>Tinker Tools</b></div><p class="cap">CATEGORIES</p><div class="cat on"><span>All tools</span><em>39</em></div>{toolCats.map(([c, n]) => <div class="cat"><span>{c}</span><em>{n}</em></div>)}</aside>
+            <div class="tmain">
+              <div class="tbar"><span>Why Tinker Tools</span><span class="btn-p">Explore →</span></div>
+              <div class="thero">
+                <div>
+                  <span class="tag">⚡ Free · No sign-up · Runs in your browser</span>
+                  <h4>A growing set of browser tools, <span>done right.</span></h4>
+                  <p class="sub">No accounts, no uploads. Everything stays on your machine.</p>
+                  <div class="row"><span class="btn-p">Browse all tools →</span><span class="btn-o">Why Tinker Tools</span></div>
+                  <div class="chips"><span>Build my CV</span><span>Split a bill</span><span>Make a favicon</span><span>Track applications</span></div>
+                </div>
+                <div class="cv"><b>Jordan Avery</b><p class="role">Senior Frontend Engineer</p><p class="h">EXPERIENCE</p><i></i><i class="s"></i><i></i><p class="h">EDUCATION</p><i class="s"></i><i></i><p class="h">SKILLS</p><i></i><i class="s"></i><div class="ats">ATS score <b>92</b></div></div>
+              </div>
+            </div>
+          </div>
+        )}
 
-    {kind === 'api' && (
-      <pre class="m-term"><span class="c">$</span> curl -X POST /api/v1/auth/sign-in
+        {(kind === 'store' || kind === 'store-chat') && (
+          <div class="mkt">
+            <header class="top"><span class="lg" style="background:#ea580c">🛍</span><b>Marketplace</b><nav><span>Electronics</span><span>Fashion</span><span>Home</span></nav><div class="search">Search products, brands and sellers</div><span class="cartic">🛒<em>3</em></span></header>
+            <div class="banner"><div><p class="kick">WINTER SALE</p><h4>Up to 40% off from top sellers</h4><span class="btn-w">Shop now</span></div><div class="bimg">🎁</div></div>
+            <div class="mgrid">{market.map(([e, n, p, s, r]) => <div class="mcard"><div class="mimg">{e}</div><p class="pn">{n}</p><p class="seller">by {s} · ★ {r}</p><div class="mrow"><b>৳{p}</b><span class="add">+</span></div></div>)}</div>
+            {kind === 'store-chat' && <div class="chat"><div class="bubble">👋 Hi! Looking for a gift? I can help.</div><span class="fab">💬</span></div>}
+          </div>
+        )}
+
+        {kind === 'store-vue' && (
+          <div class="vue">
+            <header class="top"><span class="lg" style="background:#10b981">V</span><b>Vue Shop</b><nav><span>New in</span><span>Women</span><span>Men</span><span>Sale</span></nav><div class="search">Search</div><span class="cartic">♡</span><span class="cartic">🛒<em>2</em></span></header>
+            <div class="vmain">
+              <aside class="filters"><p class="h">CATEGORY</p><p><i class="cb on"></i>Outerwear</p><p><i class="cb on"></i>Dresses</p><p><i class="cb"></i>Shirts</p><p><i class="cb"></i>Shoes</p><p class="h">PRICE</p><div class="range"><i></i></div><p class="rl"><span>৳500</span><span>৳5,000</span></p></aside>
+              <div class="vgrid">{fashion.map(([e, n, p, c]) => <div class="vcard"><div class="vimg" style={`background:${c}`}>{e}</div><p class="pn">{n}</p><p class="pp">৳{p}</p><span class="btn-g">Add to cart</span></div>)}</div>
+            </div>
+          </div>
+        )}
+
+        {kind === 'books' && (
+          <div class="books">
+            <header class="bhead"><b>📚 Books List</b><div class="seg"><span class="on">Table</span><span>Card</span></div><span class="btn-p" style="background:#0ea5e9">＋ Add book</span></header>
+            <div class="table">
+              <div class="tr th"><span>No</span><span>Title</span><span>Author</span><span>Published</span><span>Actions</span></div>
+              {books.map(([t, a, y], i) => <div class="tr"><span>{i + 1}</span><span class="tt">{t}</span><span>{a}</span><span>{y}</span><span class="act"><i style="color:#16a34a">ⓘ</i><i style="color:#ca8a04">✎</i><i style="color:#dc2626">🗑</i></span></div>)}
+            </div>
+          </div>
+        )}
+
+        {kind === 'erp' && (
+          <div class="erp">
+            <aside class="eside"><div class="brand"><span class="lg" style="background:#0f766e">◆</span><b>ERP</b></div>{['Dashboard', 'Orders', 'Production', 'Inventory', 'Quality', 'Reports'].map((m, i) => <div class={`menu ${i === 2 ? 'on' : ''}`}>{m}</div>)}</aside>
+            <div class="emain">
+              <div class="ehead"><div><b>Production overview</b><p>All lines · this week</p></div><span class="demo">Sample data</span></div>
+              <div class="kpis">{[['Open orders', '128', '+6'], ['Pieces today', '14,320', '+4.1%'], ['Line efficiency', '87%', '+2.3%'], ['On-time shipment', '94%', '+1.0%']].map(([k, v, d]) => <div class="kpi"><p>{k}</p><b>{v}</b><em>▲ {d}</em></div>)}</div>
+              <div class="erow">
+                <div class="chart"><p class="h">OUTPUT BY LINE (%)</p><div class="bars">{lines.map((v, i) => <div class="bar"><i style={`height:${v}%`}></i><span>L{i + 1}</span></div>)}</div></div>
+                <div class="otable"><p class="h">ACTIVE ORDERS</p>{orders.map(([po, st, q, stage, s]) => <div class="orow"><span class="po">{po}</span><span>{st}</span><span>{q} pcs</span><span class={`chip ${s}`}>{stage}</span></div>)}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {kind === 'automation' && (
+          <div class="auto">
+            <header class="ahead"><span class="dot"></span><b>sync_accounts.py</b><span class="run">Running</span><span class="time">⏱ 04:12</span></header>
+            <div class="astats">{[['Sessions', '1,000'], ['Completed', '724'], ['Failed', '3'], ['Manual time saved', '~90%']].map(([k, v]) => <div><p>{k}</p><b>{v}</b></div>)}</div>
+            <div class="prog"><i style="width:72%"></i></div>
+            <div class="log">
+              <p><em>12:04:31</em> <s>✓</s> Read 1,000 rows from accounts.xlsx</p>
+              <p><em>12:04:33</em> <s>✓</s> Launched 25 parallel browser sessions</p>
+              <p><em>12:07:58</em> <s>✓</s> Batch 28/40 complete (700 accounts)</p>
+              <p><em>12:08:10</em> <u>!</u> Retry account #713 (timeout)</p>
+              <p><em>12:08:14</em> <s>✓</s> Account #713 updated on retry</p>
+              <p><em>12:08:41</em> <b>›</b> Processing batch 29/40…<span class="cursor"></span></p>
+            </div>
+          </div>
+        )}
+
+        {kind === 'api' && (
+          <pre class="term"><span class="c">$</span> curl -X POST /api/v1/auth/sign-in
 <span class="k">200 OK</span>  {'{'} <span class="s">"token"</span>: <span class="v">"eyJhbGciOi…"</span> {'}'}
-
-<span class="c">$</span> curl -X POST /api/v1/subscriptions \
-    -H <span class="v">"Authorization: Bearer …"</span>
-<span class="k">201 Created</span>
-{'{'}
-  <span class="s">"name"</span>: <span class="v">"Netflix Premium"</span>,
-  <span class="s">"frequency"</span>: <span class="v">"monthly"</span>,
-  <span class="s">"status"</span>: <span class="v">"active"</span>
-{'}'}
-
 <span class="c">$</span> GET /api/v1/subscriptions/upcoming-renewals
-<span class="k">200 OK</span>  <span class="d">[ … ]</span><span class="cursor"></span></pre>
-    )}
-
-    {kind === 'books' && (
-      <div class="m-books">
-        <div class="m-bar"><s class="big"></s><span class="m-btn">+ Add book</span></div>
-        {[0, 1, 2, 3, 4].map((i) => <div class="m-row"><b style={`--t:${hue + i * 25}`}></b><s></s><s class="short"></s><em>✎</em><em>🗑</em></div>)}
-      </div>
-    )}
-
-    {kind === 'erp' && (
-      <div class="m-erp">
-        <aside>{[0, 1, 2, 3, 4, 5].map((i) => <s class={i === 1 ? 'on' : ''}></s>)}</aside>
-        <div class="m-main">
-          <div class="m-kpis">{['Orders', 'In stock', 'Output', 'On time'].map((k) => <div><p>{k}</p><b></b></div>)}</div>
-          <div class="m-chart">{bars.map((b) => <i style={`height:${b}%`}></i>)}</div>
-          <div class="m-table">{[0, 1, 2].map(() => <div><s></s><s class="short"></s><span></span></div>)}</div>
-        </div>
-      </div>
-    )}
-
-    {kind === 'automation' && (
-      <div class="m-flow">
-        <div class="node"><span>📄</span>Spreadsheet</div>
-        <div class="arrow"></div>
-        <div class="node hl"><span>⚙️</span>Script</div>
-        <div class="arrow"></div>
-        <div class="node"><span>🌐</span>1,000+ sessions</div>
-        <div class="m-log">✓ done · manual effort ↓ 90%</div>
+<span class="k">200 OK</span>  <span class="d">[ … ]</span></pre>
+        )}
       </div>
     )}
   </div>
 </figure>
 
 <style>
-  .pv { --tone: hsl(var(--h) 70% 55%); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); box-shadow: 0 18px 40px -24px rgba(0,0,0,.45); }
-  .pv-chrome { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--chip); }
+  .pv { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 40px -24px rgba(0,0,0,.45); }
+  .pv-chrome { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #e9edf3; border-bottom: 1px solid #dde3ea; }
   .pv-chrome i { width: 9px; height: 9px; border-radius: 50%; background: #f87171; }
   .pv-chrome i:nth-child(2) { background: #fbbf24; } .pv-chrome i:nth-child(3) { background: #34d399; }
-  .pv-chrome span { margin-left: 10px; flex: 1; max-width: 60%; font: 500 .7rem 'JetBrains Mono', monospace; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 3px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pv-body { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(160deg, hsl(var(--h) 60% 50% / .10), transparent 60%), var(--bg-2); }
-  .pv-body img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s ease; }
-  :global(.card:hover) .pv-body img, :global(.service:hover) .pv-body img { transform: scale(1.04); }
-  s { display: block; height: 7px; border-radius: 4px; background: var(--line); width: 80%; text-decoration: none; }
-  s.short { width: 50%; } s.big { height: 12px; width: 60%; background: color-mix(in srgb, var(--fg) 25%, transparent); }
-  .m-title { font: 600 .62rem Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-  .m-btn { display: inline-block; height: 16px; min-width: 60px; padding: 0 8px; border-radius: 5px; background: var(--tone); color: #fff; font: 600 .55rem/16px Inter, sans-serif; }
+  .pv-chrome span { margin-left: 10px; flex: 1; max-width: 62%; font: 500 .68rem Inter, sans-serif; color: #475569; background: #fff; border-radius: 6px; padding: 3px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-body { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; background: #f8fafc; }
+  .pv-body img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+  /* every illustrated screen: a light app UI designed in em at 72em wide */
+  .ui { font-size: calc(100cqw / 72); width: 72em; height: 45em; color: #0f172a; font-family: Inter, system-ui, sans-serif; line-height: 1.35; background: #f8fafc; transition: transform .6s ease; transform-origin: top center; }
+  :global(.card:hover) .ui, :global(.service:hover) .ui { transform: scale(1.03); }
+  .ui p { margin: 0; }
+  .lg { display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: .55em; color: #fff; font-weight: 700; flex: none; }
+  .top { display: flex; align-items: center; gap: 1em; height: 4.2em; padding: 0 1.6em; background: #fff; border-bottom: 1px solid #e5e7eb; font-size: 1.15em; }
+  .top nav { display: flex; gap: 1.2em; margin-left: 1em; color: #475569; font-size: .9em; }
+  .search { flex: 1; height: 2.3em; display: flex; align-items: center; padding: 0 .9em; border: 1px solid #e2e8f0; border-radius: .6em; color: #94a3b8; font-size: .85em; background: #f8fafc; white-space: nowrap; overflow: hidden; }
+  .avatar { width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center; background: #dbeafe; color: #1d4ed8; font-weight: 700; font-size: .8em; }
+  .cartic { position: relative; font-size: 1.2em; }
+  .cartic em { position: absolute; top: -.4em; right: -.6em; font: 700 .55em/1.5em Inter, sans-serif; width: 1.5em; text-align: center; border-radius: 50%; background: #ef4444; color: #fff; font-style: normal; }
+  .pn { font-weight: 600; font-size: 1.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pp { font-weight: 700; color: #0f172a; }
+  .h { font-size: .8em; font-weight: 700; letter-spacing: .08em; color: #64748b; margin-bottom: .6em !important; }
+  .btn-p, .btn-o, .btn-w, .btn-g { display: inline-block; padding: .55em 1.1em; border-radius: .6em; font-weight: 600; font-size: .95em; white-space: nowrap; }
+  .btn-p { background: #4f46e5; color: #fff; } .btn-o { border: 1px solid #cbd5e1; color: #334155; background: #fff; }
+  .btn-w { background: #fff; color: #9a3412; } .btn-g { background: #10b981; color: #fff; text-align: center; }
 
   /* POS */
-  .m-pos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; height: 100%; padding: 12px; }
-  .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .m-tile { border: 1px solid var(--line); border-radius: 8px; padding: 6px; display: grid; gap: 4px; background: var(--card); }
-  .m-tile b { display: block; aspect-ratio: 16/9; border-radius: 5px; background: linear-gradient(135deg, hsl(var(--t) 60% 60% / .55), hsl(calc(var(--t) + 40) 60% 50% / .35)); }
-  .m-cart { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 9px; background: var(--card); }
-  .m-line { display: flex; justify-content: space-between; gap: 8px; } .m-line s { width: 55%; } .m-line s.short { width: 20%; }
-  .m-total { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--line); padding-top: 8px; }
-  .m-total s { width: 30%; } .m-total b { width: 35%; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 35%, transparent); }
-  .m-pay { text-align: center; padding: 7px; border-radius: 7px; background: var(--tone); color: #fff; font: 700 .7rem Inter, sans-serif; }
+  .pos-main { display: grid; grid-template-columns: 1fr 21em; gap: 1.4em; padding: 1.4em 1.6em; height: calc(45em - 4.83em); }
+  .pills { display: flex; gap: .6em; margin-bottom: 1.1em; }
+  .pills span { padding: .4em 1em; border-radius: 99em; background: #fff; border: 1px solid #e2e8f0; font-size: .95em; color: #475569; }
+  .pills .on { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9em; }
+  .pcard { background: #fff; border: 1px solid #e5e7eb; border-radius: .9em; padding: .7em; }
+  .pimg { height: 2.2em; font-size: 2.4em; border-radius: .25em; background: #f1f5f9; display: grid; place-items: center; margin-bottom: .2em; }
+  .stock { font-size: .85em; color: #16a34a; } .stock.low { color: #dc2626; }
+  .cart { background: #fff; border: 1px solid #e5e7eb; border-radius: 1em; padding: 1.2em; display: flex; flex-direction: column; gap: .75em; }
+  .ct { font-weight: 700; font-size: 1.15em; } .ct em { font-style: normal; color: #94a3b8; font-weight: 500; }
+  .cl { display: grid; grid-template-columns: 2.2em 1fr auto; padding-bottom: .55em; border-bottom: 1px dashed #e2e8f0; }
+  .cl .q { color: #2563eb; font-weight: 700; } .cl .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sum { margin-top: auto; display: grid; gap: .35em; font-size: .95em; color: #475569; }
+  .sum div { display: flex; justify-content: space-between; } .sum .tot { color: #0f172a; font-weight: 800; font-size: 1.3em; }
+  .pay { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
+  .pay span { text-align: center; padding: .6em; border: 1px solid #e2e8f0; border-radius: .6em; font-size: .95em; } .pay .sel { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+  .charge { text-align: center; padding: .85em; border-radius: .7em; color: #fff; font-weight: 700; font-size: 1.15em; }
 
-  /* store */
-  .m-store { height: 100%; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; position: relative; }
-  .m-nav { display: flex; align-items: center; gap: 10px; } .m-nav b { width: 42px; height: 12px; border-radius: 4px; background: var(--tone); }
-  .m-search { flex: 1; height: 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); }
-  .m-cartbadge { font: 700 .55rem/16px Inter, sans-serif; width: 16px; text-align: center; border-radius: 50%; background: var(--tone); color: #fff; }
-  .m-hero { border-radius: 9px; padding: 12px; background: linear-gradient(120deg, hsl(var(--h) 70% 55% / .35), hsl(calc(var(--h) + 60) 70% 55% / .2)); }
-  .m-hero > div { display: grid; gap: 6px; width: 55%; }
-  .m-products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: 1; }
-  .m-prod { border: 1px solid var(--line); border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; background: var(--card); }
-  .m-prod b { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, hsl(var(--t) 55% 60% / .5), hsl(calc(var(--t) + 30) 55% 45% / .3)); }
-  .m-chat { position: absolute; right: 12px; bottom: 10px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--tone); font-size: .8rem; box-shadow: 0 6px 14px -4px rgba(0,0,0,.4); }
+  /* Tinker Tools */
+  .tools { display: grid; grid-template-columns: 17em 1fr; height: 45em; background: #fff; }
+  .side { border-right: 1px solid #e5e7eb; padding: 1.3em 1.1em; }
+  .brand { display: flex; align-items: center; gap: .7em; font-size: 1.15em; margin-bottom: 1.5em; }
+  .cap { font-size: .75em; font-weight: 700; letter-spacing: .1em; color: #6366f1; margin-bottom: .7em !important; }
+  .cat { display: flex; justify-content: space-between; padding: .55em .7em; border-radius: .5em; font-size: .98em; color: #334155; }
+  .cat em { font-style: normal; color: #94a3b8; } .cat.on { background: #eef2ff; color: #4338ca; font-weight: 600; }
+  .tmain { background: #f8fafc; }
+  .tbar { display: flex; justify-content: flex-end; align-items: center; gap: 1.4em; height: 4.2em; padding: 0 1.8em; background: #fff; border-bottom: 1px solid #e5e7eb; color: #475569; }
+  .thero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2em; padding: 3em 2.2em; align-items: center; }
+  .tag { display: inline-block; font-size: .85em; font-weight: 600; color: #4f46e5; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 99em; padding: .35em .9em; margin-bottom: 1.1em; }
+  .thero h4 { font-size: 2.5em; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5em; } .thero h4 span { color: #4f46e5; }
+  .sub { color: #475569; font-size: 1.1em; margin-bottom: 1.4em !important; }
+  .row { display: flex; gap: .8em; margin-bottom: 1.4em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5em; } .chips span { border: 1px solid #e2e8f0; background: #fff; border-radius: 99em; padding: .3em .9em; font-size: .9em; color: #334155; }
+  .cv { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: .8em; padding: 1.4em; box-shadow: 0 1.2em 2.4em -1.4em rgba(15,23,42,.35); }
+  .cv b { font-size: 1.15em; } .cv .role { font-size: .85em; color: #64748b; margin-bottom: .8em !important; }
+  .cv .h { font-size: .7em; border-bottom: 1px solid #cbd5e1; padding-bottom: .2em; margin: .8em 0 .5em !important; }
+  .cv i { display: block; height: .45em; border-radius: .2em; background: #e2e8f0; margin-bottom: .4em; } .cv i.s { width: 65%; }
+  .ats { position: absolute; right: -1em; bottom: 1.4em; background: #10b981; color: #fff; padding: .5em .9em; border-radius: .6em; font-size: .85em; box-shadow: 0 .6em 1.4em -.6em rgba(16,185,129,.8); } .ats b { font-size: 1.2em; }
 
-  /* api terminal */
-  .pv-body.api { background: #0b1020; }
-  .m-term { margin: 0; height: 100%; padding: 14px 16px; font: 500 .66rem/1.55 'JetBrains Mono', monospace; color: #cbd5e1; white-space: pre; overflow: hidden; }
-  .m-term .c { color: #64748b; } .m-term .k { color: #34d399; font-weight: 700; } .m-term .s { color: #93c5fd; } .m-term .v { color: #fca5a5; } .m-term .d { color: #64748b; }
-  .cursor { display: inline-block; width: 7px; height: 12px; margin-left: 4px; vertical-align: -2px; background: #34d399; animation: blink 1.1s steps(1) infinite; }
+  /* marketplace */
+  .mkt { position: relative; height: 45em; }
+  .banner { display: flex; justify-content: space-between; align-items: center; margin: 1.3em 1.6em; padding: 1.6em 2em; border-radius: 1em; color: #fff; background: linear-gradient(110deg, #ea580c, #db2777); }
+  .kick { font-size: .8em; font-weight: 800; letter-spacing: .15em; opacity: .85; } .banner h4 { font-size: 1.9em; margin: .2em 0 .7em; } .bimg { font-size: 4.5em; }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; padding: 0 1.6em; }
+  .mcard { background: #fff; border: 1px solid #e5e7eb; border-radius: .9em; padding: .8em; }
+  .mimg { height: 2.3em; font-size: 3em; display: grid; place-items: center; background: #fff7ed; border-radius: .25em; margin-bottom: .2em; }
+  .seller { font-size: .82em; color: #64748b; margin: .15em 0 .5em !important; }
+  .mrow { display: flex; justify-content: space-between; align-items: center; } .mrow b { font-size: 1.15em; }
+  .add { width: 1.8em; height: 1.8em; border-radius: 50%; display: grid; place-items: center; background: #ea580c; color: #fff; font-weight: 700; }
+  .chat { position: absolute; right: 1.4em; bottom: 1.4em; display: flex; align-items: flex-end; gap: .7em; }
+  .bubble { background: #fff; border: 1px solid #e5e7eb; border-radius: 1em 1em .2em 1em; padding: .7em 1em; font-size: .95em; box-shadow: 0 .8em 1.6em -.8em rgba(0,0,0,.3); }
+  .fab { width: 3em; height: 3em; border-radius: 50%; display: grid; place-items: center; background: #ea580c; font-size: 1.3em; box-shadow: 0 .6em 1.2em -.4em rgba(234,88,12,.7); }
+
+  /* Vue shop */
+  .vmain { display: grid; grid-template-columns: 14em 1fr; gap: 1.6em; padding: 1.5em 1.6em; }
+  .filters { background: #fff; border: 1px solid #e5e7eb; border-radius: .9em; padding: 1.1em; font-size: .98em; display: grid; gap: .55em; align-content: start; }
+  .filters .h { margin-top: .4em !important; }
+  .cb { display: inline-block; width: .95em; height: .95em; border: 1.5px solid #94a3b8; border-radius: .25em; margin-right: .5em; vertical-align: -.1em; } .cb.on { background: #10b981; border-color: #10b981; }
+  .range { height: .35em; background: #e2e8f0; border-radius: 99em; position: relative; } .range i { position: absolute; left: 15%; right: 30%; top: 0; bottom: 0; background: #10b981; border-radius: 99em; }
+  .rl { display: flex; justify-content: space-between; font-size: .85em; color: #64748b; }
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; }
+  .vcard { background: #fff; border: 1px solid #e5e7eb; border-radius: .9em; padding: .9em; display: grid; gap: .45em; }
+  .vcard .pn { font-size: 1.2em; } .vcard .pp { font-size: 1.15em; }
+  .vimg { height: 4.6em; font-size: 4em; display: grid; place-items: center; border-radius: .2em; margin-bottom: .1em; }
+
+  /* bookstore */
+  .books { height: 45em; padding: 1.8em 2.2em; background: #fff; }
+  .bhead { display: flex; align-items: center; gap: 1.2em; margin-bottom: 1.4em; } .bhead b { font-size: 1.6em; flex: 1; }
+  .seg { display: flex; border: 1px solid #e2e8f0; border-radius: .6em; overflow: hidden; } .seg span { padding: .45em 1em; font-size: .95em; color: #475569; } .seg .on { background: #0ea5e9; color: #fff; }
+  .table { border: 1px solid #e2e8f0; border-radius: .8em; overflow: hidden; }
+  .tr { display: grid; grid-template-columns: 3em 1.6fr 1.2fr .8fr 7em; padding: .85em 1.2em; font-size: 1.05em; border-top: 1px solid #f1f5f9; align-items: center; }
+  .tr.th { background: #f8fafc; font-weight: 700; color: #475569; font-size: .9em; border-top: 0; }
+  .tt { font-weight: 600; } .act { display: flex; gap: .8em; } .act i { font-style: normal; font-size: 1.15em; }
+
+  /* ERP */
+  .erp { display: grid; grid-template-columns: 13em 1fr; height: 45em; }
+  .eside { background: #0f172a; color: #cbd5e1; padding: 1.3em 1em; } .eside .brand { color: #fff; }
+  .menu { padding: .6em .8em; border-radius: .5em; margin-bottom: .2em; } .menu.on { background: #134e4a; color: #5eead4; font-weight: 600; }
+  .emain { padding: 1.4em 1.6em; display: grid; gap: 1.1em; align-content: start; }
+  .ehead { display: flex; justify-content: space-between; align-items: center; } .ehead b { font-size: 1.45em; } .ehead p { color: #64748b; font-size: .95em; }
+  .demo { font-size: .8em; font-weight: 600; color: #64748b; border: 1px dashed #94a3b8; border-radius: 99em; padding: .3em .8em; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9em; }
+  .kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: .9em; padding: .9em 1em; } .kpi p { font-size: .88em; color: #64748b; }
+  .kpi b { display: block; font-size: 1.7em; letter-spacing: -.02em; margin: .1em 0; } .kpi em { font-style: normal; font-size: .82em; color: #16a34a; font-weight: 600; }
+  .erow { display: grid; grid-template-columns: 1fr 1.25fr; gap: .9em; }
+  .chart, .otable { background: #fff; border: 1px solid #e5e7eb; border-radius: .9em; padding: 1em; }
+  .bars { display: flex; align-items: flex-end; gap: .7em; height: 12.5em; }
+  .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .3em; font-size: .8em; color: #64748b; }
+  .bar i { width: 100%; border-radius: .35em .35em 0 0; background: linear-gradient(180deg, #14b8a6, #0f766e); }
+  .orow { display: grid; grid-template-columns: auto 1fr auto auto; gap: .9em; white-space: nowrap; align-items: center; padding: .75em 0; border-top: 1px solid #f1f5f9; font-size: .98em; }
+  .orow span { white-space: nowrap; }
+  .po { font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: .9em; }
+  .chip { font-size: .82em; font-weight: 600; padding: .25em .7em; border-radius: 99em; background: #dcfce7; color: #15803d; } .chip.warn { background: #fef3c7; color: #b45309; }
+
+  /* automation */
+  .auto { height: 45em; padding: 1.6em 2em; background: #0b1020; color: #e2e8f0; display: grid; gap: 1.1em; align-content: start; }
+  .ahead { display: flex; align-items: center; gap: .9em; font-size: 1.2em; }
+  .ahead .dot { width: .7em; height: .7em; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 .3em rgba(34,197,94,.25); }
+  .ahead b { font-family: 'JetBrains Mono', monospace; } .run { font-size: .75em; font-weight: 700; color: #22c55e; background: rgba(34,197,94,.12); padding: .25em .7em; border-radius: 99em; }
+  .time { margin-left: auto; color: #94a3b8; font-size: .85em; }
+  .astats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8em; }
+  .astats div { background: #131a2e; border: 1px solid #1e293b; border-radius: .8em; padding: .8em 1em; } .astats p { font-size: .85em; color: #94a3b8; } .astats b { font-size: 1.6em; }
+  .prog { height: .7em; background: #1e293b; border-radius: 99em; overflow: hidden; } .prog i { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #6366f1); }
+  .log { background: #060912; border: 1px solid #1e293b; border-radius: .8em; padding: 1em 1.2em; font: 500 1.02em/1.75 'JetBrains Mono', monospace; }
+  .log em { color: #64748b; font-style: normal; } .log s { color: #22c55e; text-decoration: none; } .log u { color: #fbbf24; text-decoration: none; } .log b { color: #818cf8; }
+  .cursor { display: inline-block; width: .55em; height: 1em; margin-left: .3em; vertical-align: -.15em; background: #22c55e; animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* books table */
-  .m-books { height: 100%; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .m-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; } .m-bar s { width: 35%; }
-  .m-row { display: grid; grid-template-columns: 22px 1fr 70px 14px 14px; align-items: center; gap: 10px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-  .m-row b { height: 28px; border-radius: 3px; background: linear-gradient(180deg, hsl(var(--t) 55% 55% / .7), hsl(var(--t) 55% 40% / .7)); }
-  .m-row em { font-style: normal; font-size: .62rem; opacity: .6; }
-
-  /* erp dashboard */
-  .m-erp { display: grid; grid-template-columns: 48px 1fr; height: 100%; }
-  .m-erp aside { border-right: 1px solid var(--line); padding: 12px 10px; display: grid; gap: 10px; align-content: start; background: var(--chip); }
-  .m-erp aside s { width: 100%; height: 8px; } .m-erp aside s.on { background: var(--tone); }
-  .m-main { padding: 12px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
-  .m-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .m-kpis div { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--card); }
-  .m-kpis p { font: 500 .55rem Inter, sans-serif; color: var(--muted); }
-  .m-kpis b { display: block; margin-top: 4px; height: 10px; width: 60%; border-radius: 3px; background: color-mix(in srgb, var(--fg) 30%, transparent); }
-  .m-chart { display: flex; align-items: flex-end; gap: 7%; padding: 8px 10px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-  .m-chart i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--tone), hsl(calc(var(--h) + 50) 70% 55% / .5)); }
-  .m-table { display: grid; gap: 5px; }
-  .m-table div { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 10px; align-items: center; }
-  .m-table span { height: 10px; border-radius: 5px; background: hsl(150 60% 45% / .5); }
-
-  /* automation flow */
-  .m-flow { height: 100%; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 10px 34px; position: relative; }
-  .node { display: grid; place-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; padding: 8px 7px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font: 600 .62rem Inter, sans-serif; text-align: center; }
-  .node span { font-size: 1.1rem; } .node.hl { border-color: var(--tone); box-shadow: 0 0 0 4px hsl(var(--h) 70% 55% / .15); }
-  .arrow { flex: 0 0 14px; width: 14px; height: 2px; background: var(--tone); position: relative; }
-  .arrow::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--tone); }
-  .m-log { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font: 500 .62rem 'JetBrains Mono', monospace; color: #10b981; padding: 4px 10px; border-radius: 6px; background: hsl(150 60% 45% / .12); white-space: nowrap; }
+  .term { margin: 0; height: 45em; padding: 1.6em; background: #0b1020; color: #cbd5e1; font: 500 1.2em/1.6 'JetBrains Mono', monospace; }
+  .term .c { color: #64748b; } .term .k { color: #34d399; } .term .s { color: #93c5fd; } .term .v { color: #fca5a5; } .term .d { color: #64748b; }
 </style>
