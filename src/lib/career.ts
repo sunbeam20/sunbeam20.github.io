@@ -38,4 +38,23 @@ const projects: Project[] = await Promise.all(
     .map(async (p) => ({ ...p, stats: p.repo ? await repoStats(p.repo) : null })),
 );
 
-export const data = { ...career, owner, projects };
+async function userStats() {
+  try {
+    const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    const res = await fetch(`https://api.github.com/users/${owner}`, { headers });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return { repos: j.public_repos as number, avatar: j.avatar_url as string };
+  } catch {
+    return null;
+  }
+}
+
+const gh = await userStats();
+// GitHub profile photo: always the current one, since it's fetched at every (nightly) build.
+const avatar = gh?.avatar ? `${gh.avatar}&s=480` : `https://github.com/${owner}.png?size=480`;
+const firstYear = Math.min(...(career.experience as { start: number }[]).map((e) => Number(e.start)));
+const yearsShipping = new Date().getFullYear() - firstYear;
+
+export const data = { ...career, owner, projects, avatar, repoCount: gh?.repos ?? null, yearsShipping };
