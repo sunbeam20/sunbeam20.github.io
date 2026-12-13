@@ -1,6 +1,7 @@
 ---
 import { data } from '../lib/career';
 import Preview from '../components/Preview.astro';
+import { iconFor } from '../lib/icons';
 const { profile, services, skills, experience, education, projects, owner, avatar, repoCount, yearsShipping } = data;
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
@@ -16,25 +17,37 @@ const stats = [
   ...(demos ? [{ n: `${demos}`, l: 'live demos on request' }] : []),
 ];
 const hues = [168, 200, 260, 330, 30, 120];
+const tool = (name: string) => { const i = iconFor(name); return { ...i, style: `--c:${i.dark ? 'var(--fg)' : '#' + i.hex}` }; };
+const needs = ['ERP / business app', 'Inventory & POS', 'Online store', 'Automation', 'Something else'];
+const timelines = ['As soon as possible', 'In 1–3 months', 'Just exploring'];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>{profile.name} · {profile.title}</title>
   <meta name="description" content={profile.tagline} />
   <meta property="og:title" content={`${profile.name} · ${profile.title}`} />
   <meta property="og:description" content={profile.tagline} />
   <meta property="og:image" content={avatar} />
   <meta property="og:url" content={profile.site_url} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#07090f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <script is:inline>
     const t = localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     document.documentElement.dataset.theme = t;
+    // no page zoom (same approach as FAL ERP): Ctrl/Cmd + / −, Ctrl + wheel, trackpad pinch and Safari gestures.
+    // Ctrl/Cmd 0 still resets the browser's zoom, so a zoom saved earlier can always be undone.
+    addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_'].includes(e.key)) e.preventDefault(); }, { capture: true });
+    addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { capture: true, passive: false });
+    for (const type of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(type, (e) => e.preventDefault(), { capture: true, passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   </script>
 </head>
 <body>
@@ -87,7 +100,7 @@ const hues = [168, 200, 260, 330, 30, 120];
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="track">{[...allSkills, ...allSkills].map((s) => <span>{s}</span>)}</div>
+      <div class="track">{[...allSkills, ...allSkills].map((s) => { const t = tool(s); return <span style={t.style}><svg viewBox="0 0 24 24" width="15" height="15"><path d={t.path} /></svg>{s}</span>; })}</div>
     </div>
 
     <section id="work" class="wrap">
@@ -160,21 +173,39 @@ const hues = [168, 200, 260, 330, 30, 120];
         <header class="sec-head reveal"><span>04</span><h2>Toolbox</h2></header>
         <div class="toolbox">
           {Object.entries(skills).map(([group, items]) => (
-            <div class="skillgroup reveal"><h4>{group}</h4><ul class="tags">{(items as string[]).map((s) => <li>{s}</li>)}</ul></div>
+            <div class="skillgroup reveal"><h4>{group}</h4><ul class="stack">{(items as string[]).map((s) => { const t = tool(s); return <li style={t.style}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={t.path} /></svg>{s}</li>; })}</ul></div>
           ))}
         </div>
       </div>
     </section>
 
     <section id="contact" class="wrap">
-      <div class="cta reveal">
-        <img src={avatar} alt="" width="72" height="72" />
-        <h2>Have a project in mind?</h2>
-        <p>Tell me what slows your business down. I'll reply with how I'd build it, a timeline and a price.</p>
-        <div class="actions center">
-          <a class="btn light" href={contactHref}>{profile.email ? 'Email me' : 'Message me on LinkedIn'} →</a>
-          <a class="btn outline" href={profile.links.github}>View my GitHub</a>
+      <div class="contact reveal">
+        <div class="c-left">
+          <p class="eyebrow"><i></i>Taking on new projects</p>
+          <h2>Have a project in mind?<br /><span class="grad">Let's make it real.</span></h2>
+          <p class="c-lead">Tell me what slows your business down. Within a day you'll get a clear plan, a timeline and a fixed quote. No jargon, no surprises.</p>
+          <ol class="steps">
+            <li><b>01</b><div><h4>Share the problem</h4><p>A few lines are enough to start.</p></div></li>
+            <li><b>02</b><div><h4>Get a plan and a quote</h4><p>Scope, timeline and a fixed price.</p></div></li>
+            <li><b>03</b><div><h4>See it every week</h4><p>Working demos until launch day.</p></div></li>
+          </ol>
+          <div class="c-meta"><span><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.5 2.1-.9 1.5L11 13V7h2Z"/></svg><b id="localtime">Dhaka</b> local time (GMT+6)</span><span><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>Replies within 24 hours</span></div>
         </div>
+
+        <form class="brief" id="brief" data-email={profile.email} data-linkedin={profile.links.linkedin}>
+          <div class="b-head"><img src={avatar} alt="" width="44" height="44" /><div><b>{firstName}</b><span>{profile.title}</span></div><span class="online"><i></i>Available</span></div>
+          <fieldset><legend>What do you need?</legend>
+            <div class="opts">{needs.map((n, i) => <label><input type="radio" name="need" value={n} checked={i === 0} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <fieldset><legend>When?</legend>
+            <div class="opts">{timelines.map((n, i) => <label><input type="radio" name="when" value={n} checked={i === 1} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <label class="lbl" for="brief-text">A few words about it</label>
+          <textarea id="brief-text" name="text" rows="3" placeholder="e.g. We track orders in spreadsheets and want one web app with live reports."></textarea>
+          <button class="btn send" type="submit">{profile.email ? 'Send the brief' : 'Send the brief on LinkedIn'} <span aria-hidden="true">→</span></button>
+          <p class="hint" id="brief-hint" role="status">{profile.email ? 'Opens your email app with the brief filled in.' : 'Your brief is copied. Paste it into a LinkedIn message.'}</p>
+        </form>
       </div>
     </section>
   </main>
@@ -191,6 +222,26 @@ const hues = [168, 200, 260, 330, 30, 120];
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 60}ms`; io.observe(el); });
+
+    // local time in Dhaka, so visitors know when a reply is likely
+    const lt = document.getElementById('localtime');
+    const tick = () => { lt.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dhaka' }).format(new Date()); };
+    tick(); setInterval(tick, 30000);
+
+    // project brief: email when an address is set, otherwise copy it and open LinkedIn
+    const form = document.getElementById('brief');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const body = `Hi Sunbeam,\n\nI need: ${f.get('need')}\nTimeline: ${f.get('when')}\n\n${(f.get('text') || '').trim() || '(details to follow)'}\n`;
+      if (form.dataset.email) {
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project: ' + f.get('need'))}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      try { await navigator.clipboard.writeText(body); } catch {}
+      document.getElementById('brief-hint').classList.add('show');
+      window.open(form.dataset.linkedin, '_blank', 'noopener');
+    });
   </script>
 </body>
 </html>
@@ -212,7 +263,7 @@ const hues = [168, 200, 260, 330, 30, 120];
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--fg); font: 16px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .3s, color .3s; }
   a { color: inherit; }
   img { display: block; }
@@ -286,7 +337,8 @@ const hues = [168, 200, 260, 330, 30, 120];
   .stats span { color: var(--muted); font-size: .9rem; }
   .marquee { overflow: hidden; margin-top: 48px; padding: 18px 0; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 50%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
   .track { display: flex; gap: 14px; width: max-content; animation: scroll 40s linear infinite; }
-  .track span { font: 500 .9rem 'JetBrains Mono', monospace; color: var(--muted); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; }
+  .track span { display: inline-flex; align-items: center; gap: 8px; font: 500 .9rem 'JetBrains Mono', monospace; color: var(--muted); padding: 6px 14px 6px 11px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+  .track svg { fill: var(--c); }
   @keyframes scroll { to { transform: translateX(-50%); } }
 
   /* section heads */
@@ -365,12 +417,50 @@ const hues = [168, 200, 260, 330, 30, 120];
   .toolbox { display: grid; gap: 14px; }
   .skillgroup { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
   .skillgroup h4 { font: 500 .75rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 12px; }
+  .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .stack li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 9px; border-radius: 10px; font-size: .85rem; font-weight: 500; background: var(--chip); border: 1px solid var(--line); transition: border-color .2s, transform .2s, background .2s; }
+  .stack svg { fill: var(--c); flex: none; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 35%, transparent)); }
+  .stack li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--chip)); }
 
-  /* cta */
-  .cta { position: relative; overflow: hidden; text-align: center; color: #fff; border-radius: 28px; padding: 64px 32px; background: radial-gradient(circle at 20% 0%, #14b8a6 0%, transparent 50%), radial-gradient(circle at 85% 100%, #ec4899 0%, transparent 45%), linear-gradient(135deg, #4f46e5, #0f172a); }
-  .cta img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin: 0 auto 18px; border: 3px solid rgba(255,255,255,.8); }
-  .cta h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-  .cta p { opacity: .88; max-width: 520px; margin: 14px auto 30px; }
+  /* contact */
+  .contact { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; padding: 52px; border-radius: 28px; border: 1px solid transparent; overflow: hidden;
+    background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, transparent), var(--line) 40%, var(--line) 60%, color-mix(in srgb, var(--accent-3) 60%, transparent)) border-box; }
+  .contact::before { content: ''; position: absolute; width: 520px; height: 520px; left: -200px; top: -260px; border-radius: 50%; background: radial-gradient(var(--glow-a), transparent 65%); pointer-events: none; }
+  .contact::after { content: ''; position: absolute; width: 480px; height: 480px; right: -220px; bottom: -260px; border-radius: 50%; background: radial-gradient(var(--glow-b), transparent 65%); pointer-events: none; }
+  .contact > * { position: relative; z-index: 1; }
+  @media (max-width: 900px) { .contact { grid-template-columns: 1fr; padding: 32px 18px; gap: 32px; } .brief { padding: 20px 16px; } }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font: 500 .78rem 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; }
+  .contact h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-top: 14px; }
+  .c-lead { color: var(--muted); margin-top: 16px; max-width: 460px; }
+  .steps { list-style: none; margin-top: 28px; display: grid; gap: 4px; }
+  .steps li { display: flex; gap: 16px; padding: 12px 0; position: relative; }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 48px; bottom: -8px; width: 1px; background: linear-gradient(var(--line), transparent); }
+  .steps b { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; font: 500 .75rem 'JetBrains Mono', monospace; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .steps h4 { font: 600 1rem var(--display); }
+  .steps p { color: var(--muted); font-size: .9rem; }
+  .c-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; color: var(--muted); font-size: .86rem; }
+  .c-meta span { display: inline-flex; align-items: center; gap: 7px; } .c-meta b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .brief { display: flex; flex-direction: column; gap: 18px; padding: 26px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(0,0,0,.6); backdrop-filter: blur(12px); }
+  .b-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .b-head img { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 3px var(--accent); }
+  .b-head b { display: block; font: 600 .98rem var(--display); } .b-head div span { color: var(--muted); font-size: .82rem; }
+  .online { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600; color: #22c55e; padding: 4px 10px; border-radius: 999px; background: rgba(34,197,94,.1); }
+  .online i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .brief fieldset { border: 0; }
+  .brief legend, .lbl { font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 9px; display: block; }
+  .opts { display: flex; flex-wrap: wrap; gap: 7px; }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts span { display: inline-block; padding: 7px 13px; border-radius: 10px; font-size: .86rem; cursor: pointer; border: 1px solid var(--line); background: var(--chip); transition: all .2s; user-select: none; }
+  .opts span:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .opts input:checked + span { color: var(--fg); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+  .opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .brief textarea { width: 100%; resize: vertical; min-height: 84px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--fg); font: inherit; font-size: .92rem; transition: border-color .2s, box-shadow .2s; }
+  .brief textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .brief textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+  .send { justify-content: center; cursor: pointer; border: 0; font-family: inherit; background: linear-gradient(110deg, var(--accent), var(--accent-2)); color: #fff; padding: 14px 22px; }
+  .hint { font-size: .8rem; color: var(--muted); text-align: center; margin-top: -8px; opacity: .75; transition: color .3s, opacity .3s; }
+  .hint.show { color: #22c55e; opacity: 1; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 8px; padding-bottom: 48px; text-align: center; }
 
   /* reveal on scroll */
