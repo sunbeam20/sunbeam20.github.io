@@ -112,14 +112,6 @@ Full-stack bookstore CRUD app.
 **Skills:** MongoDB, Express, React, Node.js, Tailwind CSS  
 **Link:** https://github.com/sunbeam20/BookStore-MERN-
 
-### Vue + Laravel Ecommerce
-
-```text
-Final-year project, an ecommerce web app with a Vue 3 front end and a Laravel REST API.
-```
-**Skills:** Vue 3, Laravel, PHP  
-**Link:** https://github.com/sunbeam20/vue
-
 ### ERP modules (employer work)
 
 ```text
