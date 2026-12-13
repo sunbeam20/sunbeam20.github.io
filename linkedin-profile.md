@@ -45,7 +45,6 @@ https://sunbeam20.github.io
 - **StockOps**: https://fit-uzbea-frontend.vercel.app
 - **Tinker Tools**: https://github.com/sunbeam20/cv-builder
 - **Multi-vendor Ecommerce**: https://github.com/sunbeam20/Ecommerce-Laravel
-- **Subscription Tracker API**: https://github.com/sunbeam20/subscription-tracker
 
 ## 5. Experience
 *Profile → Experience → ✏️ on each role → Description*
@@ -104,14 +103,6 @@ Multi-vendor online store with cart, orders, seller dashboard and a Dialogflow c
 ```
 **Skills:** Laravel 10, PHP, MySQL, Blade, Dialogflow  
 **Link:** https://github.com/sunbeam20/Ecommerce-Laravel
-
-### Subscription Tracker API
-
-```text
-REST API for tracking subscriptions, with JWT auth and Arcjet rate limiting and bot protection.
-```
-**Skills:** Node.js, Express, MongoDB, JWT, Arcjet  
-**Link:** https://github.com/sunbeam20/subscription-tracker
 
 ### Bookstore (MERN)
 
