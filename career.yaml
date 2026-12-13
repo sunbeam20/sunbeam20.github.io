@@ -153,7 +153,7 @@ projects:
 
   - name: Vue + Laravel Ecommerce
     preview: mockup:store-vue
-    public: true
+    public: false        # hidden: the Multi-vendor store already covers ecommerce
     summary: Final-year project, an ecommerce web app with a Vue 3 front end and a Laravel REST API.
     stack: [Vue 3, Laravel, PHP]
     repo: vue

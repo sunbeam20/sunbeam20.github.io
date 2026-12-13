@@ -18,11 +18,33 @@ const fav: Record<string, [string, string]> = {
 const favImg = kind === 'pos' ? '/favicons/stockops.svg' : '';
 const [favText, favBg] = fav[kind] ?? ['•', '#64748b'];
 
+// StockOps POS: same layout, colours and wording as the real app (an electronics shop with serial-tracked stock)
 const posItems = [
-  ['🥤', 'Mango Juice', '120', 24, '#fff4d6'], ['🍪', 'Cookies', '85', 40, '#fde8d8'], ['🧴', 'Hand Wash', '145', 12, '#dff3ff'], ['🍫', 'Chocolate', '210', 7, '#f3e3da'],
-  ['☕', 'Coffee', '390', 15, '#efe6dc'], ['🧻', 'Tissue', '95', 31, '#eef2ff'], ['🍚', 'Rice 5kg', '980', 6, '#f1f5e6'], ['🥛', 'UHT Milk', '110', 52, '#e8f6ff'],
-];
-const cart = [['2', 'Mango Juice', '240'], ['1', 'Rice 5kg', '980'], ['3', 'Cookies', '255'], ['1', 'Hand Wash', '145'], ['2', 'UHT Milk', '220'], ['1', 'Tissue', '95']];
+  ['Lenovo IdeaPad Slim 3', 'LT-IP3-15', '72,500', 6, true], ['HP 250 G9 Laptop', 'LT-HP250-G9', '58,900', 3, true],
+  ['Logitech M331 Silent Mouse', 'AC-M331', '1,450', 36, false], ['A4Tech Bloody B120 Keyboard', 'AC-B120', '1,850', 22, false],
+  ['Samsung 980 SSD 500GB', 'ST-980-500', '6,200', 13, true], ['Redmi Buds 5', 'AU-RB5', '3,290', 2, false],
+  ['TP-Link Archer C6 Router', 'NW-C6', '3,450', 9, false], ['Kingston 16GB DDR4 RAM', 'RM-K16D4', '4,100', 11, false],
+  ['Walton 24" IPS Monitor', 'MN-W24IPS', '13,900', 5, true], ['Ugreen USB-C Hub 6-in-1', 'AC-UG6', '2,750', 17, false],
+  ['Xiaomi Power Bank 20000', 'AC-XPB20', '2,390', 1, false], ['Havit H2002d Headset', 'AU-H2002', '1,690', 24, false],
+  ['ASUS Vivobook 15', 'LT-AV15', '64,800', 4, true], ['SanDisk 64GB Pen Drive', 'ST-SD64', '690', 58, false],
+  ['Fantech MP64 Mouse Pad', 'AC-MP64', '450', 40, false], ['Baseus 65W GaN Charger', 'AC-BS65', '3,150', 8, false],
+] as const;
+const inCartIds: Record<string, number> = { 'Redmi Buds 5': 1, 'Logitech M331 Silent Mouse': 2 };
+const cart = [
+  ['Lenovo IdeaPad Slim 3', 'PF4KX92M', 0, '72,500', '72,500', ''], ['Logitech M331 Silent Mouse', 'AC-M331', 2, '1,450', '2,900', ''],
+  ['Redmi Buds 5', 'AU-RB5', 1, '3,290', '3,290', ''], ['Samsung 980 SSD 500GB', 'S64DNX0T', 0, '6,200', '5,900', '6,200'],
+] as const;
+const posActions = [['coins', 'Cash in'], ['wallet', 'Cash out'], ['undo', 'Return'], ['swap', 'Exchange'], ['wrench', 'Service'], ['pkg', 'Add product']] as const;
+const icons: Record<string, string> = {
+  search: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM21 21l-4.3-4.3', store: 'M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18',
+  cart: 'M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6M9 21h.01M18 21h.01', user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21a8 8 0 0 1 16 0',
+  x: 'M18 6 6 18M6 6l12 12', minus: 'M5 12h14', plus: 'M12 5v14M5 12h14', trash: 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5',
+  chev: 'm6 9 6 6 6-6', dash: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', coins: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12M16 14h.01', undo: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
+  swap: 'M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4', wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5Z',
+  pkg: 'M16 16h6M19 13v6M21 10V8l-9-5-9 5v8l9 5 1-.6M3.3 7 12 12l8.7-5M12 22V12', scan: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 7v10M12 7v10M16 7v10',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+};
 const tools = [
   ['📄', 'CV Builder', 'ATS-friendly PDF & DOCX', '#4f46e5', 'Popular'], ['🔍', 'ATS Scanner', 'Score a CV vs a job', '#0ea5e9', ''],
   ['📋', 'Job Tracker', 'Kanban for applications', '#10b981', ''], ['🧾', 'Invoice Maker', 'Clean PDF invoices', '#f59e0b', 'New'],
@@ -59,22 +81,44 @@ const ring = (pct: number, r = 15.9) => `${(pct / 100) * 2 * Math.PI * r} ${2 * 
       <div class={`ui k-${kind}`} aria-hidden="true">
 
         {kind === 'pos' && (
-          <div class="pos">
-            <aside class="rail"><span class="lg">SO</span><i class="on">🧾</i><i>📦</i><i>📊</i><i>👥</i><i>⚙️</i></aside>
-            <div class="pos-mid">
-              <div class="bar"><div class="search">🔍 Search or scan barcode…</div><span class="who"><b>RS</b>Counter 2</span></div>
-              <div class="pills"><span class="on">All</span><span>Beverages</span><span>Snacks</span><span>Household</span><span>Grocery</span></div>
-              <div class="pgrid">{posItems.map(([e, n, p, q, bg]) => (
-                <div class="pcard"><div class="pimg" style={`background:${bg}`}>{e}<em class={Number(q) < 10 ? 'low' : ''}>{q}</em></div><p class="pn">{n}</p><p class="pp">৳{p}</p></div>
-              ))}</div>
+          <div class="so">
+            <header class="so-top">
+              <span class="so-mark">SO</span><b class="so-name">StockOps</b>
+              <span class="so-pos"><svg viewBox="0 0 24 24"><path d={icons.store} /></svg>POS</span>
+              <nav class="so-acts">{posActions.map(([ic, l]) => <span><svg viewBox="0 0 24 24"><path d={icons[ic]} /></svg>{l}</span>)}</nav>
+              <span class="so-icon"><svg viewBox="0 0 24 24"><path d={icons.sun} /></svg></span>
+              <span class="so-user"><b>Rafiq Islam</b>Cashier</span>
+              <span class="so-exit"><svg viewBox="0 0 24 24"><path d={icons.dash} /></svg>Exit</span>
+            </header>
+            <div class="so-main">
+              <section class="so-cat">
+                <div class="so-search"><svg viewBox="0 0 24 24"><path d={icons.search} /></svg><span>Search products, or scan a barcode / serial and press Enter</span><em><svg viewBox="0 0 24 24"><path d={icons.scan} /></svg>Press <kbd>/</kbd></em></div>
+                <div class="so-chips"><span class="on">All</span><span>Accessories</span><span>Audio</span><span>Laptop</span><span>Monitor</span><span>Networking</span><span>Storage</span></div>
+                <ul class="so-grid">{posItems.map(([n, code, price, left, serial]) => {
+                  const taken = inCartIds[n] ?? 0;
+                  return <li class={taken ? 'sel' : ''}><span class="nm">{n}</span><span class="cd">{code}</span><span class="ft"><b>৳ {price}</b><i class={left - taken <= 3 ? 'warn' : ''}>{left - taken} left{serial ? ' · serial' : ''}</i></span>{taken > 0 && <span class="ic">{taken} in cart</span>}</li>;
+                })}</ul>
+              </section>
+              <aside class="so-cart">
+                <div class="so-ch">
+                  <div class="so-ct"><b><svg viewBox="0 0 24 24"><path d={icons.cart} /></svg>Cart</b><span>· 5 items</span><em>Clear</em></div>
+                  <div class="so-cust"><svg viewBox="0 0 24 24"><path d={icons.user} /></svg><div><b>Tanvir Hasan</b><span>01700-000482</span></div><svg class="x" viewBox="0 0 24 24"><path d={icons.x} /></svg></div>
+                </div>
+                <ul class="so-lines">{cart.map(([n, code, qty, unit, total, was]) => (
+                  <li>
+                    <div class="r1"><div><b>{n}</b><span>{code}</span></div><div class="amt"><b>৳ {total}</b>{was && <s>৳ {was}</s>}</div></div>
+                    <div class="r2">{qty ? <span class="step"><i><svg viewBox="0 0 24 24"><path d={icons.minus} /></svg></i><em>{qty}</em><i><svg viewBox="0 0 24 24"><path d={icons.plus} /></svg></i></span> : <span class="unit">1 unit</span>}<span class="x">× ৳ {unit}</span><span class="pr">Price<svg viewBox="0 0 24 24"><path d={icons.chev} /></svg></span><svg class="del" viewBox="0 0 24 24"><path d={icons.trash} /></svg></div>
+                  </li>
+                ))}</ul>
+                <div class="so-tot">
+                  <div><span>Subtotal</span><span>৳ 84,890</span></div>
+                  <div class="m"><span>Line discounts</span><span>− ৳ 300</span></div>
+                  <div><span>Order discount (৳)</span><span class="inp">500</span></div>
+                  <div class="t"><b>Total</b><b>৳ 84,090</b></div>
+                  <div class="so-pay">Pay ৳ 84,090 <kbd>F9</kbd></div>
+                </div>
+              </aside>
             </div>
-            <aside class="cart">
-              <p class="ct">Current sale <em>#1042</em></p><div class="cust"><b>NA</b><span>Nadia A. · Member</span><em>★ 240 pts</em></div>
-              {cart.map(([q, n, p]) => <div class="cl"><span class="q">{q}</span><span class="n">{n}</span><b>৳{p}</b></div>)}
-              <div class="sum"><div><span>Subtotal</span><span>৳1,935</span></div><div><span>Discount</span><span class="disc">−৳100</span></div><div><span>VAT 5%</span><span>৳92</span></div><div class="tot"><span>Total</span><span>৳1,927</span></div></div>
-              <div class="pay"><span>💵 Cash</span><span class="sel">💳 Card</span><span>📱 bKash</span></div>
-              <div class="charge">Charge ৳1,927</div>
-            </aside>
           </div>
         )}
 
@@ -217,6 +261,7 @@ const ring = (pct: number, r = 15.9) => `${(pct / 100) * 2 * Math.PI * r} ${2 * 
   .ui { font-size: calc(100cqw / 48); width: 48em; height: 30em; overflow: hidden; color: #0f172a; font-family: Inter, system-ui, sans-serif; line-height: 1.3; background: #f6f8fb; transition: transform .6s ease; transform-origin: top center; }
   :global(.card:hover) .ui, :global(.service:hover) .ui { transform: scale(1.04); }
   .ui p { margin: 0; }
+  .ui, .ui * { text-decoration: none; }
   .ui b { font-weight: 700; }
   .lg { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: .5em; color: #fff; font-weight: 800; font-size: .8em; flex: none; box-shadow: 0 .3em .8em -.3em rgba(0,0,0,.35); }
   .top { display: flex; align-items: center; gap: .7em; height: 2.9em; padding: 0 1.1em; background: #fff; border-bottom: 1px solid #edf0f4; }
@@ -234,38 +279,56 @@ const ring = (pct: number, r = 15.9) => `${(pct / 100) * 2 * Math.PI * r} ${2 * 
   .btn-p { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; box-shadow: 0 .4em 1em -.4em #6366f1; }
   .btn-w { background: #fff; color: #9a3412; } .btn-g { background: #10b981; color: #fff; text-align: center; }
 
-  /* POS */
-  .pos { display: grid; grid-template-columns: 3em 1fr 14.5em; height: 30em; }
-  .rail { background: linear-gradient(180deg, #2a5bd7, #1e3a8a); display: flex; flex-direction: column; align-items: center; gap: .55em; padding-top: .7em; }
-  .rail .lg { background: rgba(255,255,255,.18); margin-bottom: .5em; }
-  .rail i { font-style: normal; font-size: .85em; width: 2em; height: 2em; display: grid; place-items: center; border-radius: .55em; opacity: .75; }
-  .rail i.on { background: rgba(255,255,255,.22); opacity: 1; }
-  .pos-mid { padding: .8em .9em; display: flex; flex-direction: column; gap: .65em; }
-  .bar { display: flex; gap: .6em; align-items: center; }
-  .bar .search { background: #fff; box-shadow: inset 0 0 0 1px #e2e8f0; }
-  .who { display: flex; align-items: center; gap: .4em; font-size: .62em; color: #475569; font-weight: 600; }
-  .who b { width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center; background: #dbeafe; color: #1d4ed8; }
-  .pills { display: flex; gap: .4em; }
-  .pills span { padding: .35em .85em; border-radius: 99em; background: #fff; box-shadow: inset 0 0 0 1px #e2e8f0; font-size: .62em; font-weight: 600; color: #475569; }
-  .pills .on { background: #2a5bd7; color: #fff; box-shadow: 0 .4em .9em -.4em #2a5bd7; }
-  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: .6em; flex: 1; }
-  .pcard { background: #fff; border-radius: .7em; padding: .45em; box-shadow: 0 .15em .5em -.2em rgba(15,23,42,.15); display: flex; flex-direction: column; gap: .15em; }
-  .pimg { position: relative; flex: 1; min-height: 3.6em; border-radius: .5em; display: grid; place-items: center; font-size: 1.9em; }
-  .pimg em { position: absolute; top: .3em; right: .3em; font: 700 .26em/1 Inter, sans-serif; font-style: normal; padding: .35em .6em; border-radius: 99em; background: #dcfce7; color: #15803d; }
-  .pimg em.low { background: #fee2e2; color: #b91c1c; }
-  .pp { font-weight: 800; font-size: .74em; color: #2a5bd7; }
-  .cart { background: #fff; border-left: 1px solid #e8ecf2; padding: .8em .9em; display: flex; flex-direction: column; gap: .4em; }
-  .cust { display: flex; align-items: center; gap: .45em; font-size: .58em; padding: .45em .55em; border-radius: .6em; background: #f5f7ff; } .cust b { width: 2em; height: 2em; border-radius: 50%; display: grid; place-items: center; background: #e0e7ff; color: #4338ca; } .cust span { flex: 1; } .cust em { font-style: normal; color: #b45309; font-weight: 700; }
-  .disc { color: #16a34a; }
-  .ct { font-weight: 800; font-size: .82em; } .ct em { font-style: normal; color: #94a3b8; font-weight: 500; }
-  .cl { display: grid; grid-template-columns: 1.6em 1fr auto; align-items: center; gap: .4em; font-size: .64em; padding: .25em 0; border-bottom: 1px dashed #e2e8f0; }
-  .cl .q { width: 1.6em; height: 1.6em; border-radius: .4em; display: grid; place-items: center; background: #eff6ff; color: #2a5bd7; font-weight: 800; }
-  .cl .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sum { margin-top: auto; display: grid; gap: .25em; font-size: .64em; color: #64748b; }
-  .sum div { display: flex; justify-content: space-between; } .sum .tot { color: #0f172a; font-weight: 800; font-size: 1.35em; padding-top: .3em; border-top: 1px solid #e2e8f0; }
-  .pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35em; }
-  .pay span { text-align: center; padding: .55em .2em; border-radius: .55em; font-size: .56em; font-weight: 600; box-shadow: inset 0 0 0 1px #e2e8f0; } .pay .sel { box-shadow: inset 0 0 0 1.5px #2a5bd7; background: #eff6ff; color: #1d4ed8; }
-  .charge { text-align: center; padding: .7em; border-radius: .65em; color: #fff; font-weight: 800; font-size: .8em; background: linear-gradient(135deg, #2a5bd7, #6366f1); box-shadow: 0 .6em 1.2em -.5em #2a5bd7; }
+  /* StockOps POS: tokens copied from the real app (warm neutrals, #2a5bd7 accent) */
+  .so { --bg: #f6f5f2; --sf: #fff; --bd: #e4e2dc; --tx: #1c1b18; --mu: #6b6860; --sb: #8a877f; --ac: #2a5bd7; --am: #e6eefc; --wa: #9a6200; --dg: #b42318;
+    height: 30em; display: flex; flex-direction: column; background: var(--bg); color: var(--tx); font-size: 1em; }
+  .so svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .so-top { height: 2.7em; flex: none; display: flex; align-items: center; gap: .55em; padding: 0 .9em; background: var(--sf); border-bottom: 1px solid var(--bd); font-size: .62em; }
+  .so-mark { width: 2.1em; height: 2.1em; display: grid; place-items: center; border-radius: .4em; background: var(--ac); color: #fff; font-weight: 700; font-size: .9em; letter-spacing: -.03em; }
+  .so-name { font-size: 1.05em; }
+  .so-pos { display: inline-flex; align-items: center; gap: .35em; padding: .3em .75em; border-radius: 99em; background: var(--am); color: var(--ac); font-weight: 600; font-size: .9em; }
+  .so-acts { display: flex; gap: .35em; margin-left: .4em; }
+  .so-acts span { display: inline-flex; align-items: center; gap: .35em; padding: .4em .6em; border-radius: .35em; border: 1px solid var(--bd); background: var(--bg); font-size: .82em; font-weight: 500; white-space: nowrap; }
+  .so-icon { margin-left: auto; padding: .4em; color: var(--mu); }
+  .so-user { display: flex; flex-direction: column; line-height: 1.15; font-size: .8em; color: var(--mu); text-align: right; } .so-user b { color: var(--tx); font-weight: 600; }
+  .so-exit { display: inline-flex; align-items: center; gap: .35em; padding: .4em .5em; color: var(--tx); font-size: .85em; font-weight: 500; }
+  .so-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 15.5em; }
+  .so-cat { padding: .7em .75em; display: flex; flex-direction: column; gap: .55em; min-width: 0; }
+  .so-search { display: flex; align-items: center; gap: .55em; height: 2.75em; padding: 0 .8em; border-radius: .375em; background: var(--sf); border: 1px solid var(--bd); font-size: .62em; color: var(--sb); }
+  .so-search > span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.1em; }
+  .so-search em { display: inline-flex; align-items: center; gap: .3em; font-style: normal; font-size: .82em; white-space: nowrap; }
+  kbd { font: inherit; padding: 0 .35em; border: 1px solid var(--bd); border-radius: .25em; }
+  .so-chips { display: flex; gap: .45em; font-size: .56em; overflow: hidden; }
+  .so-chips span { flex: none; padding: .3em .85em; border-radius: 99em; border: 1px solid var(--bd); background: var(--sf); color: var(--mu); font-weight: 500; }
+  .so-chips .on { border-color: var(--ac); background: var(--am); color: var(--ac); }
+  .so-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: .5em; flex: 1; min-height: 0; }
+  .so-grid li { display: flex; flex-direction: column; gap: .15em; padding: .55em .6em; border-radius: .5em; background: var(--sf); border: 1px solid var(--bd); box-shadow: 0 1px 2px rgba(28,27,24,.04); min-width: 0; }
+  .so-grid li.sel { border-color: var(--ac); }
+  .so-grid .nm { font-size: .6em; font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .so-grid .cd { font: .46em 'JetBrains Mono', ui-monospace, monospace; color: var(--sb); }
+  .so-grid .ft { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: .3em; }
+  .so-grid .ft b { font-size: .6em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .so-grid .ft i { font-style: normal; font-size: .46em; color: var(--mu); white-space: nowrap; } .so-grid .ft i.warn { color: var(--wa); }
+  .so-grid .ic { font-size: .46em; font-weight: 600; color: var(--ac); }
+  .so-cart { background: var(--sf); border-left: 1px solid var(--bd); display: flex; flex-direction: column; min-height: 0; }
+  .so-ch { padding: .6em .7em; border-bottom: 1px solid var(--bd); display: grid; gap: .45em; }
+  .so-ct { display: flex; align-items: center; gap: .35em; font-size: .62em; } .so-ct b { display: inline-flex; align-items: center; gap: .4em; font-weight: 600; } .so-ct span { color: var(--mu); } .so-ct em { margin-left: auto; font-style: normal; font-weight: 500; }
+  .so-cust { display: flex; align-items: center; gap: .6em; padding: .5em .7em; border-radius: .375em; background: #efede8; font-size: .58em; color: var(--mu); }
+  .so-cust div { flex: 1; display: flex; flex-direction: column; line-height: 1.2; } .so-cust b { color: var(--tx); font-weight: 500; font-size: 1.05em; } .so-cust span { font-size: .9em; }
+  .so-lines { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: hidden; }
+  .so-lines li { padding: .45em .7em; border-bottom: 1px solid var(--bd); }
+  .r1 { display: flex; gap: .4em; align-items: flex-start; } .r1 > div:first-child { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .r1 b { font-size: .58em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .r1 span { font: .44em 'JetBrains Mono', ui-monospace, monospace; color: var(--mu); }
+  .amt { text-align: right; display: flex; flex-direction: column; } .amt b { font-weight: 600; font-variant-numeric: tabular-nums; } .amt s { font-size: .44em; color: var(--mu); }
+  .r2 { display: flex; align-items: center; gap: .5em; margin-top: .3em; font-size: .5em; color: var(--mu); }
+  .step { display: inline-flex; align-items: center; border: 1px solid var(--bd); border-radius: .375em; } .step i { display: grid; place-items: center; width: 2em; height: 2em; } .step em { font-style: normal; color: var(--tx); width: 2.4em; text-align: center; line-height: 2em; border-inline: 1px solid var(--bd); }
+  .unit { line-height: 2.2em; } .pr { margin-left: auto; display: inline-flex; align-items: center; gap: .2em; color: var(--ac); } .r2 .del { color: var(--dg); width: 1.2em; height: 1.2em; }
+  .so-tot { padding: .55em .7em .7em; border-top: 1px solid var(--bd); display: grid; gap: .25em; font-size: .58em; }
+  .so-tot > div { display: flex; justify-content: space-between; align-items: center; } .so-tot span:first-child { color: var(--mu); } .so-tot .m span { color: var(--mu); }
+  .so-tot .inp { min-width: 6em; text-align: right; padding: .25em .5em; border: 1px solid var(--bd); border-radius: .375em; color: var(--tx) !important; }
+  .so-tot .t { margin-top: .2em; padding-top: .4em; border-top: 1px solid var(--bd); } .so-tot .t b:first-child { font-size: 1.1em; font-weight: 600; } .so-tot .t b:last-child { font-size: 1.45em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .so-pay { margin-top: .35em; justify-content: center !important; gap: .5em; height: 2.9em; border-radius: .375em; background: var(--ac); color: #fff; font-weight: 600; font-size: 1.1em; }
+  .so-pay kbd { border-color: rgba(255,255,255,.4); font-size: .7em; font-weight: 400; }
 
   /* Tinker Tools */
   .tools { height: 30em; background: #fbfbff; }
