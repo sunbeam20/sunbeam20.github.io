@@ -5,7 +5,9 @@ import { iconFor } from '../lib/icons';
 const { profile, services, skills, experience, education, projects, owner, avatar, repoCount, yearsShipping } = data;
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
-const contactHref = profile.email ? `mailto:${profile.email}` : profile.links.linkedin;
+// WhatsApp number: digits only, international format (career.yaml → profile.links.whatsapp)
+const wa = String(profile.links.whatsapp ?? '').replace(/\D/g, '');
+const contactHref = wa ? `https://wa.me/${wa}?text=${encodeURIComponent("Hi Sunbeam, I'd like a demo of your projects.")}` : profile.email ? `mailto:${profile.email}` : profile.links.linkedin;
 const year = new Date().getFullYear();
 const firstName = profile.short_name;
 const allSkills = [...new Set(Object.values(skills).flat())] as string[];
@@ -193,7 +195,7 @@ const timelines = ['As soon as possible', 'In 1–3 months', 'Just exploring'];
           <div class="c-meta"><span><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.5 2.1-.9 1.5L11 13V7h2Z"/></svg><b id="localtime">Dhaka</b> local time (GMT+6)</span><span><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>Replies within 24 hours</span></div>
         </div>
 
-        <form class="brief" id="brief" data-email={profile.email} data-linkedin={profile.links.linkedin}>
+        <form class="brief" id="brief" data-wa={wa} data-email={profile.email} data-linkedin={profile.links.linkedin}>
           <div class="b-head"><img src={avatar} alt="" width="44" height="44" /><div><b>{firstName}</b><span>{profile.title}</span></div><span class="online"><i></i>Available</span></div>
           <fieldset><legend>What do you need?</legend>
             <div class="opts">{needs.map((n, i) => <label><input type="radio" name="need" value={n} checked={i === 0} /><span>{n}</span></label>)}</div>
@@ -203,8 +205,8 @@ const timelines = ['As soon as possible', 'In 1–3 months', 'Just exploring'];
           </fieldset>
           <label class="lbl" for="brief-text">A few words about it</label>
           <textarea id="brief-text" name="text" rows="3" placeholder="e.g. We track orders in spreadsheets and want one web app with live reports."></textarea>
-          <button class="btn send" type="submit">{profile.email ? 'Send the brief' : 'Send the brief on LinkedIn'} <span aria-hidden="true">→</span></button>
-          <p class="hint" id="brief-hint" role="status">{profile.email ? 'Opens your email app with the brief filled in.' : 'Your brief is copied. Paste it into a LinkedIn message.'}</p>
+          <button class={`btn send ${wa ? 'wa' : ''}`} type="submit">{wa && <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5"/></svg>}{wa ? 'Send the brief on WhatsApp' : profile.email ? 'Send the brief' : 'Send the brief on LinkedIn'} <span aria-hidden="true">→</span></button>
+          <p class="hint" id="brief-hint" role="status">{wa ? 'Opens WhatsApp with your brief already typed.' : profile.email ? 'Opens your email app with the brief filled in.' : 'Your brief is copied. Paste it into a LinkedIn message.'}</p>
         </form>
       </div>
     </section>
@@ -228,12 +230,16 @@ const timelines = ['As soon as possible', 'In 1–3 months', 'Just exploring'];
     const tick = () => { lt.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dhaka' }).format(new Date()); };
     tick(); setInterval(tick, 30000);
 
-    // project brief: email when an address is set, otherwise copy it and open LinkedIn
+    // project brief: WhatsApp when a number is set, then email, otherwise copy it and open LinkedIn
     const form = document.getElementById('brief');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(form);
       const body = `Hi Sunbeam,\n\nI need: ${f.get('need')}\nTimeline: ${f.get('when')}\n\n${(f.get('text') || '').trim() || '(details to follow)'}\n`;
+      if (form.dataset.wa) {
+        window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+        return;
+      }
       if (form.dataset.email) {
         location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project: ' + f.get('need'))}&body=${encodeURIComponent(body)}`;
         return;
@@ -459,6 +465,8 @@ const timelines = ['As soon as possible', 'In 1–3 months', 'Just exploring'];
   .brief textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
   .brief textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
   .send { justify-content: center; cursor: pointer; border: 0; font-family: inherit; background: linear-gradient(110deg, var(--accent), var(--accent-2)); color: #fff; padding: 14px 22px; }
+  .send.wa { background: linear-gradient(110deg, #25d366, #128c7e); }
+  .send svg { flex: none; }
   .hint { font-size: .8rem; color: var(--muted); text-align: center; margin-top: -8px; opacity: .75; transition: color .3s, opacity .3s; }
   .hint.show { color: #22c55e; opacity: 1; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 8px; padding-bottom: 48px; text-align: center; }

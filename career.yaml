@@ -27,6 +27,7 @@ profile:
   links:
     github: https://github.com/sunbeam20
     linkedin: https://www.linkedin.com/in/sunbeam20/
+    whatsapp: ""       # TODO: WhatsApp number in international format, digits only (e.g. 8801XXXXXXXXX). Shown publicly.
     facebook: ""       # TODO: your Facebook Page URL once it exists
   site_url: https://sunbeam20.github.io
 
