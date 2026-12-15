@@ -1,6 +1,6 @@
 # LinkedIn profile — ready to paste
 
-Generated from `career.yaml` on 2026-12-13. Don't edit this file: edit career.yaml and it regenerates.
+Generated from `career.yaml` on 2026-12-15. Don't edit this file: edit career.yaml and it regenerates.
 
 Open your profile → click the ✏️ next to each section → replace the text with the block below.
 
