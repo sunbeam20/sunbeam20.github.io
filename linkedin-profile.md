@@ -1,6 +1,6 @@
 # LinkedIn profile — ready to paste
 
-Generated from `career.yaml` on 2026-12-15. Don't edit this file: edit career.yaml and it regenerates.
+Generated from `career.yaml` on 2026-12-19. Don't edit this file: edit career.yaml and it regenerates.
 
 Open your profile → click the ✏️ next to each section → replace the text with the block below.
 
@@ -44,7 +44,6 @@ https://sunbeam20.github.io
 - **Portfolio**: https://sunbeam20.github.io
 - **StockOps**: https://fit-uzbea-frontend.vercel.app
 - **Tinker Tools**: https://github.com/sunbeam20/cv-builder
-- **Multi-vendor Ecommerce**: https://github.com/sunbeam20/Ecommerce-Laravel
 
 ## 5. Experience
 *Profile → Experience → ✏️ on each role → Description*
@@ -95,6 +94,13 @@ A hub of free, browser-only tools, led by a CV builder with ATS-friendly PDF, DO
 ```
 **Skills:** React, TypeScript, Vite  
 **Link:** https://github.com/sunbeam20/cv-builder
+
+### Lumora
+
+```text
+Online store for home and lifestyle products, with a storefront, an admin console, bKash, bank-transfer and Cash-on-Delivery payments, store credit and an English/Bangla interface. React, Vite and Tailwind CSS front end (installable PWA) with an Express + MongoDB API, plus a matching PostgreSQL schema.
+```
+**Skills:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB
 
 ### Multi-vendor Ecommerce
 
