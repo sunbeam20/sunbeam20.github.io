@@ -126,7 +126,7 @@ projects:
     detail: Also includes an ATS scanner, job tracker, portfolio page and banner maker. Nothing leaves the browser.
     stack: [React, TypeScript, Vite]
     repo: cv-builder
-    demo: ""           # TODO: live URL if deployed
+    demo: https://sunbeam20.github.io/cv-builder/
 
   - name: Lumora
     preview: /previews/lumora-home.webp   # real screenshot of the running storefront
