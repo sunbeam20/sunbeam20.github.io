@@ -125,6 +125,13 @@ Web front ends and APIs for apparel-manufacturing ERP modules, with Oracle-backe
 ```
 **Skills:** Oracle, PHP, JavaScript
 
+### MediScan demo
+
+```text
+Demo website for a diagnostic centre chain, with doctor search, health packages, test prices, branches and online report access (fictional data).
+```
+**Skills:** Next.js, React, TypeScript, Tailwind CSS, Prisma, SQLite
+
 ## 7. Skills
 *Profile → Skills → ＋*. LinkedIn lets you pin your top 3 (marked ★). Add the rest one by one.
 
