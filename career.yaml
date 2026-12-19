@@ -176,9 +176,11 @@ projects:
     # no repo: private employer code, described generically only
 
   - name: MediScan demo
-    public: false      # TODO: set true if you want it shown (repo is private)
-    summary: Demo website for a diagnostic centre chain (fictional data).
-    stack: [TypeScript]
+    preview: /previews/mediscan-demo.webp   # real screenshot of the running site (fictional data)
+    public: true
+    summary: Demo website for a diagnostic centre chain, with doctor search, health packages, test prices, branches and online report access (fictional data).
+    stack: [Next.js, React, TypeScript, Tailwind CSS, Prisma, SQLite]
+    # no repo: the repo is private, so it is not linked
 
   - name: B-Mart
     public: false      # TODO: describe and set true if it can be shown
