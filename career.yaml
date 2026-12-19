@@ -108,7 +108,7 @@ education:
 # repo: GitHub repo name, used for live stats. demo: live URL if any.
 projects:
   - name: StockOps
-    preview: mockup:pos           # drop a real screenshot in public/previews/ and put its path here
+    preview: /previews/stockops-dashboard.webp   # real screenshot of the running app (local demo data)
     featured: true
     public: true
     summary: Inventory and point-of-sale system with an admin dashboard and a full-page POS.
@@ -119,7 +119,7 @@ projects:
     demo: https://fit-uzbea-frontend.vercel.app
 
   - name: Tinker Tools
-    preview: mockup:tools
+    preview: /previews/tinker-tools-cv-builder.webp   # real screenshot: CV Builder with its built-in sample data
     featured: true
     public: true
     summary: A hub of free, browser-only tools, led by a CV builder with ATS-friendly PDF, DOCX and PNG export.
@@ -128,9 +128,18 @@ projects:
     repo: cv-builder
     demo: ""           # TODO: live URL if deployed
 
+  - name: Lumora
+    preview: /previews/lumora-home.webp   # real screenshot of the running storefront
+    featured: true
+    public: true
+    summary: Online store for home and lifestyle products, with a storefront, an admin console, bKash, bank-transfer and Cash-on-Delivery payments, store credit and an English/Bangla interface.
+    detail: React, Vite and Tailwind CSS front end (installable PWA) with an Express + MongoDB API, plus a matching PostgreSQL schema.
+    stack: [React, Vite, Tailwind CSS, Node.js, Express, MongoDB]
+    # no repo or demo yet: add `repo:` / `demo:` once it is published
+
   - name: Multi-vendor Ecommerce
     preview: mockup:store-chat
-    featured: true
+    featured: false      # Lumora is now the featured ecommerce project
     public: true
     summary: Multi-vendor online store with cart, orders, seller dashboard and a Dialogflow chatbot.
     stack: [Laravel 10, PHP, MySQL, Blade, Dialogflow]
