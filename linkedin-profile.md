@@ -43,7 +43,7 @@ https://sunbeam20.github.io
 
 - **Portfolio**: https://sunbeam20.github.io
 - **StockOps**: https://fit-uzbea-frontend.vercel.app
-- **Tinker Tools**: https://github.com/sunbeam20/cv-builder
+- **Tinker Tools**: https://sunbeam20.github.io/cv-builder/
 
 ## 5. Experience
 *Profile → Experience → ✏️ on each role → Description*
@@ -93,7 +93,7 @@ Inventory and point-of-sale system with an admin dashboard and a full-page POS. 
 A hub of free, browser-only tools, led by a CV builder with ATS-friendly PDF, DOCX and PNG export. Also includes an ATS scanner, job tracker, portfolio page and banner maker. Nothing leaves the browser.
 ```
 **Skills:** React, TypeScript, Vite  
-**Link:** https://github.com/sunbeam20/cv-builder
+**Link:** https://sunbeam20.github.io/cv-builder/
 
 ### Lumora
 
